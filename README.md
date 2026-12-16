@@ -96,8 +96,8 @@ jobs:
 
 **2 solved** · Easy 2 · Medium 0 · Hard 0 · Last solved: [Roman to Integer](https://leetcode.com/problems/roman-to-integer/) on 2026-12-16
 
-| # | Problem | Difficulty | Topics | Solutions | First solved |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | Array, Hash Table | [python3](problems/0001-two-sum/solution.py) | 2026-12-15 |
-| 13 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/) | Easy | Hash Table, Math, String | [python3](problems/0013-roman-to-integer/solution.py) | 2026-12-16 |
+| # | Problem | Difficulty | Topics | Solutions | Solves | Last solved |
+| ---: | --- | --- | --- | --- | ---: | --- |
+| 13 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/) | Easy | Hash Table, Math, String | [python3](problems/0013-roman-to-integer/solution.py) | 3 | 2026-12-16 |
+| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | Array, Hash Table | [python3](problems/0001-two-sum/solution.py) | 4 | 2026-12-15 |
 <!-- LEETRESUME:END -->

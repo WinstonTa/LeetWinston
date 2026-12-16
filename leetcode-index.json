@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-16T08:45:05.568Z",
+  "updatedAt": "2026-12-16T09:22:03.602Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -48,22 +48,22 @@
       "solutions": {
         "python3": {
           "path": "problems/0013-roman-to-integer/solution.py",
-          "submittedAt": 1797410671,
-          "submissionId": "2218269220",
-          "runtime": "13 ms",
-          "memory": "19.3 MB",
-          "runtimePercentile": 6.6433,
-          "memoryPercentile": 25.4452,
-          "percentilesAt": 1797410673
+          "submittedAt": 1797412889,
+          "submissionId": "2218297598",
+          "runtime": "8 ms",
+          "memory": "19.1 MB",
+          "runtimePercentile": 51.7056,
+          "memoryPercentile": 82.3429,
+          "percentilesAt": 1797412891
         }
       },
       "notes": {
         "pattern": "Math",
-        "spaceComplexity": "O(n)",
-        "takeaway": "arbitrary test for LeetResume extension",
-        "thoughtProcess": "LeetResume demo Roman to Integer solved 02",
-        "timeComplexity": "O(n)",
-        "updatedAt": "2026-12-16T08:45:05.568Z"
+        "spaceComplexity": "O(1)",
+        "takeaway": "Arbitrary values for time and space complexity, and for pattern",
+        "thoughtProcess": "Roman to Integer new data format test LeetResume and LeetWinston",
+        "timeComplexity": "O(n^2)",
+        "updatedAt": "2026-12-16T09:22:03.602Z"
       }
     }
   },
@@ -130,6 +130,26 @@
       "submissionId": "2218269220",
       "attempts": 1,
       "elapsedSec": 136
+    },
+    {
+      "slug": "roman-to-integer",
+      "date": "2026-12-16",
+      "at": 1797412889,
+      "lang": "python3",
+      "submissionId": "2218297598",
+      "attempts": 1,
+      "elapsedSec": 16,
+      "path": "problems/0013-roman-to-integer/attempts/2218297598.py",
+      "runtime": "8 ms",
+      "memory": "19.1 MB",
+      "notes": {
+        "pattern": "Math",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Arbitrary values for time and space complexity, and for pattern",
+        "thoughtProcess": "Roman to Integer new data format test LeetResume and LeetWinston",
+        "timeComplexity": "O(n^2)",
+        "updatedAt": "2026-12-16T09:22:03.602Z"
+      }
     }
   ]
 }
