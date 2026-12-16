@@ -78,7 +78,14 @@ export function ProblemExplorer({ rows, facets, hasFeatured }: { rows: ProblemRo
       {matches.length > 0 && (
         <table className="mt-2 w-full border-collapse text-left">
           <thead className="sr-only">
-            <tr><th>Number</th><th>Problem</th><th>Difficulty</th><th>Topics</th><th>Languages</th><th>Solved</th></tr>
+            <tr>
+              <th>Number</th>
+              <th>Problem</th>
+              <th>Difficulty</th>
+              <th className="hidden md:table-cell">Topics</th>
+              <th className="hidden sm:table-cell">Languages</th>
+              <th className="hidden sm:table-cell">Solved</th>
+            </tr>
           </thead>
           <tbody>
             {visible.map((r) => (

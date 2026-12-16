@@ -25,6 +25,8 @@ export default async function Home() {
           <>
             {opening ? (
               <figure>
+                {/* The takeaway is the visual headline; this names the page for assistive technology. */}
+                <h1 className="sr-only">LeetCode problems solved by Winston Ta</h1>
                 <blockquote className="max-w-[26ch] font-serif text-4xl leading-[1.15] sm:text-5xl">{opening.takeaway}</blockquote>
                 <figcaption className="mt-5 text-soft">
                   From my notes on{' '}

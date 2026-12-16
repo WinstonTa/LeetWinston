@@ -9,8 +9,20 @@ const TOP = 16;
 
 const level = (count: number) => (count === 0 ? 0 : count === 1 ? 1 : count === 2 ? 2 : count <= 4 ? 3 : 4);
 
-/** Solve counts per day over the past year. Scales with its container instead of scrolling. */
+/** Half a year, so the labels stay readable on a phone. */
+const NARROW_WEEKS = 26;
+
+/** Solve counts per day: the past year, or the past six months on narrow screens. Never scrolls. */
 export function Heatmap({ weeks }: { weeks: HeatmapDay[][] }) {
+  return (
+    <figure>
+      <Grid weeks={weeks.slice(-NARROW_WEEKS)} period="six months" className="sm:hidden" />
+      <Grid weeks={weeks} period="year" className="hidden sm:block" />
+    </figure>
+  );
+}
+
+function Grid({ weeks, period, className }: { weeks: HeatmapDay[][]; period: string; className: string }) {
   const width = LEFT + weeks.length * STEP;
   const height = TOP + 7 * STEP;
   const total = weeks.flat().reduce((n, d) => n + d.count, 0);
@@ -23,26 +35,24 @@ export function Heatmap({ weeks }: { weeks: HeatmapDay[][] }) {
   });
 
   return (
-    <figure>
-      <svg viewBox={`0 0 ${width} ${height}`} className="h-auto w-full max-w-full" role="img" aria-label={`${total} accepted solves in the past year, by day`}>
-        {labels.map((l) => (
-          <text key={l.x} x={l.x} y={10} className="fill-soft" fontSize={10}>
-            {l.text}
-          </text>
-        ))}
-        {[1, 3, 5].map((row) => (
-          <text key={row} x={0} y={TOP + row * STEP + CELL - 1} className="fill-soft" fontSize={10}>
-            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][row]}
-          </text>
-        ))}
-        {weeks.map((week, w) =>
-          week.map((day, d) => (
-            <rect key={day.date} x={LEFT + w * STEP} y={TOP + d * STEP} width={CELL} height={CELL} rx={2} className={`heat-${level(day.count)}`}>
-              <title>{`${day.date}: ${day.count} ${day.count === 1 ? 'solve' : 'solves'}`}</title>
-            </rect>
-          )),
-        )}
-      </svg>
-    </figure>
+    <svg viewBox={`0 0 ${width} ${height}`} className={`h-auto w-full max-w-full ${className}`} role="img" aria-label={`${total} accepted solves in the past ${period}, by day`}>
+      {labels.map((l) => (
+        <text key={l.x} x={l.x} y={10} className="fill-soft" fontSize={10}>
+          {l.text}
+        </text>
+      ))}
+      {[1, 3, 5].map((row) => (
+        <text key={row} x={0} y={TOP + row * STEP + CELL - 1} className="fill-soft" fontSize={10}>
+          {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][row]}
+        </text>
+      ))}
+      {weeks.map((week, w) =>
+        week.map((day, d) => (
+          <rect key={day.date} x={LEFT + w * STEP} y={TOP + d * STEP} width={CELL} height={CELL} rx={2} className={`heat-${level(day.count)}`}>
+            <title>{`${day.date}: ${day.count} ${day.count === 1 ? 'solve' : 'solves'}`}</title>
+          </rect>
+        )),
+      )}
+    </svg>
   );
 }
