@@ -2,7 +2,7 @@
 
 Interactive frontend resume for technical recruiters to view the LeetCode problems that Winston Ta has solved, as well as his thought process and technical methodology.
 
-> **Status:** scaffold. The data contract is vendored and tested; the portfolio UI is not built yet. See [Roadmap](#roadmap).
+> **Status:** first UI version. The home page and per-problem pages are built against the fixtures; it has not yet been pointed at a real submissions repository. See [Roadmap](#roadmap).
 
 ## How it works
 
@@ -39,9 +39,20 @@ Engineering conventions (commit format, tests, branching) are in [GITHUB_BEST_PR
 ## Roadmap
 
 - [x] Next.js scaffold, vendored contract, fixture validation test
-- [ ] Build-time index fetch (authenticated, validated, fails the build on a bad index)
-- [ ] Derived stats: totals, difficulty split, streak (with tests against the fixtures)
-- [ ] Metrics bar, activity heatmap, topic chart
-- [ ] Featured/full toggle with pattern, difficulty, tag and language filters
-- [ ] Split-pane problem drawer with pre-rendered, highlighted solutions
+- [x] Build-time index fetch (authenticated, validated, fails the build on a bad index)
+- [x] Derived stats: totals, difficulty split, streak (with tests against the fixtures)
+- [x] Summary, activity heatmap, topic chart
+- [x] Featured/full toggle with search and difficulty, topic, pattern and language filters
+- [x] Problem pages: reasoning beside pre-rendered, highlighted solutions (a page rather than a drawer, so each problem has a shareable link)
 - [ ] Deploy hook so a new submission rebuilds the site
+
+## Configuration
+
+| Variable | Purpose |
+| --- | --- |
+| `LEETCODE_INDEX_REPO` | `owner/repo` that LeetResume writes to. Required for production builds. |
+| `LEETCODE_INDEX_BRANCH` | Branch to read. Defaults to the repository's default branch. |
+| `GITHUB_TOKEN` | Read-only token, needed only if the repository is private. |
+| `LEETWINSTON_ALLOW_FIXTURE` | Set to `1` to let a production build use the bundled fixture, for previews. |
+
+In development with no repository set, the site renders the large fixture. A bad or unreachable index fails the build instead of publishing a broken site. Pages are cached for an hour, so a new submission shows up within that window.
