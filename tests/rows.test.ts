@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { LeetcodeIndex } from '../src/contract/types';
-import { NO_FILTERS, buildFacets, buildRows, filterRows, latestSolve, recentSolves } from '../src/lib/rows';
+import { NO_FILTERS, buildFacets, buildRows, filterRows, attemptsFor, latestSolve, recentSolves } from '../src/lib/rows';
 
 const large = JSON.parse(readFileSync(path.resolve(__dirname, '..', 'fixtures', 'large.index.json'), 'utf8')) as LeetcodeIndex;
 const rows = buildRows(large);
@@ -112,3 +112,14 @@ describe('latestSolve', () => {
     expect(latestSolve({ ...large, activity: [] })).toBeNull();
   });
 });
+
+describe('attemptsFor', () => {
+  it('lists each solve of one problem newest first, with its own code path', () => {
+    const slug = rows.find((r) => r.solveCount > 2)!.slug;
+    const out = attemptsFor(large, slug);
+    expect(out).toHaveLength(rows.find((r) => r.slug === slug)!.solveCount);
+    for (let i = 1; i < out.length; i++) expect(out[i - 1]!.at).toBeGreaterThan(out[i]!.at);
+    expect(new Set(out.map((a) => a.path)).size).toBe(out.length);
+  });
+});
+

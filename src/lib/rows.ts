@@ -1,4 +1,4 @@
-import type { Difficulty, LeetcodeIndex } from '@/contract/types';
+import type { ActivityEntry, Difficulty, LeetcodeIndex } from '@/contract/types';
 
 /** One line of the problem ledger: everything the list shows, nothing it does not. */
 export interface ProblemRow {
@@ -97,6 +97,11 @@ export function latestSolve(index: LeetcodeIndex): LatestSolve | null {
   const runtime = problem.solutions[last.lang]?.runtime;
   const { lang, attempts, failedStatuses, elapsedSec } = last;
   return { frontendId, title, difficulty, lang, runtime, attempts, failedStatuses, elapsedSec };
+}
+
+/** Every accepted solve of one problem, newest first, with whatever was kept from it. */
+export function attemptsFor(index: LeetcodeIndex, slug: string): ActivityEntry[] {
+  return index.activity.filter((a) => a.slug === slug).sort((a, b) => b.at - a.at);
 }
 
 export interface Filters {

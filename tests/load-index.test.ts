@@ -112,7 +112,9 @@ describe('loadSolutionSource', () => {
   });
   it('refuses paths outside problems/<dir>/<file>', async () => {
     const d = deps(() => new Response('secret'));
-    for (const bad of ['../../etc/passwd', 'README.md', 'problems/../x/y', 'problems/a/b/c.py', '/problems/a/b.py']) {
+    const attempt = deps(() => new Response('old'));
+    expect(await loadSolutionSource(cfg, 'problems/a/attempts/1.py', attempt)).toBe('old');
+    for (const bad of ['problems/a/attempts/../b.py', '../../etc/passwd', 'README.md', 'problems/../x/y', 'problems/a/b/c.py', '/problems/a/b.py']) {
       expect(await loadSolutionSource(cfg, bad, d)).toBeNull();
     }
     expect(d.fetch).not.toHaveBeenCalled();

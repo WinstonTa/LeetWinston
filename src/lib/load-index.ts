@@ -118,8 +118,8 @@ export async function resolveRef(config: SourceConfig, deps: LoadDeps = defaultD
  */
 export async function loadSolutionSource(config: SourceConfig, filePath: string, deps: LoadDeps = defaultDeps): Promise<string | null> {
   if (!config.repo || !REPO_RE.test(config.repo)) return null;
-  // Paths come from the validated index (problems/<dir>/<file>); refuse anything that could escape.
-  if (!/^problems\/[^/]+\/[^/]+$/.test(filePath) || filePath.includes('..')) return null;
+  // Paths come from the validated index (problems/<dir>/<file>, or .../attempts/<file>); refuse anything that could escape.
+  if (!/^problems\/[^/]+\/(attempts\/)?[^/]+$/.test(filePath) || filePath.includes('..')) return null;
   const file = filePath.split('/').map(encodeURIComponent).join('/');
   const ref = config.branch ? encodeURIComponent(config.branch) : undefined;
   // Without a token the API allows 60 requests an hour, fewer than one per solution. The raw host

@@ -1,9 +1,9 @@
 import { cacheLife, cacheTag } from 'next/cache';
-import type { Problem } from '@/contract/types';
+import type { Notes, Problem } from '@/contract/types';
 import { localDate } from '@/contract/dates';
 import { highlight } from './highlight';
 import { configFromEnv, loadIndex, loadSolutionSource, resolveRef } from './load-index';
-import { buildFacets, buildRows, latestSolve, recentSolves } from './rows';
+import { attemptsFor, buildFacets, buildRows, latestSolve, recentSolves } from './rows';
 import { buildHeatmap, computeStreaks, summarize } from './stats';
 
 /** Tag on everything read from the repository; POST /api/revalidate expires it. */
@@ -71,6 +71,11 @@ export interface Attempt {
   attempts?: number;
   failedStatuses: string[];
   elapsedSec?: number;
+  runtime?: string;
+  memory?: string;
+  notes?: Notes;
+  /** Highlighted code from this solve: null if it could not be read, absent if none was kept. */
+  html?: string | null;
 }
 
 /** One problem with its notes, how each solve went, and highlighted source. Null if the slug is unknown. */
@@ -102,10 +107,15 @@ export async function getProblem(slug: string) {
       }),
   );
 
-  const history: Attempt[] = index.activity
-    .filter((a) => a.slug === slug)
-    .map((a) => ({ submissionId: a.submissionId, date: a.date, lang: a.lang, attempts: a.attempts, failedStatuses: a.failedStatuses ?? [], elapsedSec: a.elapsedSec }))
-    .reverse();
+  const solves = attemptsFor(index, slug);
+  const history: Attempt[] = await Promise.all(
+    solves.map(async ({ submissionId, date, lang, attempts, failedStatuses = [], elapsedSec, runtime, memory, notes, path }) => {
+      // A problem solved once shows its code and notes above; there is nothing to fetch twice.
+      const source = path && solves.length > 1 ? await loadSolutionSource(config, path) : undefined;
+      const html = source === undefined ? undefined : source === null ? null : await highlight(source, lang);
+      return { submissionId, date, lang, attempts, failedStatuses, elapsedSec, runtime, memory, notes, html };
+    }),
+  );
 
   return { slug, problem, solutions, history };
 }

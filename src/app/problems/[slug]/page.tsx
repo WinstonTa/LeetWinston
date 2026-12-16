@@ -7,7 +7,7 @@ import { CodeBlock } from '@/components/CodeBlock';
 import { DifficultyLabel } from '@/components/Difficulty';
 import { LedgerNav } from '@/components/LedgerNav';
 import { formatDate, percentileText, solveSummary } from '@/lib/format';
-import { getProblem, getSite, getSlugs } from '@/lib/index-data';
+import { getProblem, getSite, getSlugs, type Attempt } from '@/lib/index-data';
 import { langLabel } from '@/lib/langs';
 import { staticParams } from '@/lib/static-params';
 
@@ -32,12 +32,12 @@ const KIND: Record<string, string> = { 'brute-force': 'Brute force', improved: '
 export default function ProblemPage({ params }: PageProps<'/problems/[slug]'>) {
   // The shell is the same for every problem; only the body depends on the URL.
   return (
-    <div className="mx-auto w-full max-w-6xl px-6 pb-24 pt-10">
+    <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-10">
       <p><Link href="/solutions">All problems</Link></p>
       <Suspense fallback={<p className="mt-8 text-soft">Loading the problem.</p>}>
         <ProblemBody params={params} />
       </Suspense>
-    </div>
+    </main>
   );
 }
 
@@ -115,24 +115,6 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
               )}
             </dl>
           </section>
-
-          {history.length > 1 && (
-            <section aria-labelledby="history">
-              <h2 id="history" className="mb-2 text-2xl font-semibold">Solved {history.length} times</h2>
-              <p className="mb-4 max-w-[62ch] text-soft">Newest first. The code and notes on this page are from the latest solve in each language.</p>
-              <ol className="ml-2 max-w-md space-y-4 border-l-[3px] border-pen">
-                {history.map((h) => (
-                  <li key={h.submissionId} className="relative pl-5">
-                    <span aria-hidden className="absolute -left-[9px] top-1.5 size-[15px] rounded-full border-4 border-pen bg-paper" />
-                    <p className="font-medium">
-                      {formatDate(h.date)} in {langLabel(h.lang)}
-                    </p>
-                    <p className="text-soft">{solveSummary(h)}</p>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
         </div>
 
         <section aria-labelledby="code" className="min-w-0">
@@ -163,7 +145,56 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
         </section>
       </div>
 
+      {history.length > 1 && <History history={history} />}
+
       <LedgerNav slug={data.slug} problems={ledger} />
     </>
+  );
+}
+
+const complexity = (time?: string, space?: string) => [time && `time ${time}`, space && `space ${space}`].filter(Boolean).join(', ');
+
+/** Each accepted solve with its own write-up and code, so progress across re-solves can be read. */
+function History({ history }: { history: Attempt[] }) {
+  return (
+    <section aria-labelledby="history" className="mt-16">
+      <h2 id="history" className="mb-2 text-2xl font-semibold">Solved {history.length} times</h2>
+      <p className="mb-6 max-w-[62ch] text-soft">Newest first, each with the notes and code kept from that solve.</p>
+      <ol className="ml-2 space-y-8 border-l-[3px] border-pen">
+        {history.map((h) => (
+          <li key={h.submissionId} className="relative min-w-0 pl-6">
+            <span aria-hidden className="absolute -left-[9px] top-1.5 size-[15px] rounded-full border-4 border-pen bg-paper" />
+            <h3 className="font-semibold">
+              {formatDate(h.date)} in {langLabel(h.lang)}
+            </h3>
+            <p className="text-soft">{[solveSummary(h), h.runtime, h.memory].filter(Boolean).join(', ')}</p>
+            {h.notes && (
+              <div className="mt-2 max-w-[62ch]">
+                {h.notes.takeaway && <p>{h.notes.takeaway}</p>}
+                {(h.notes.pattern || h.notes.timeComplexity || h.notes.spaceComplexity) && (
+                  <p className="text-soft">{[h.notes.pattern, complexity(h.notes.timeComplexity, h.notes.spaceComplexity)].filter(Boolean).join(', ')}</p>
+                )}
+                {h.notes.thoughtProcess && (
+                  <details className="mt-2">
+                    <summary className="cursor-pointer py-1 text-pen">How I approached it that time</summary>
+                    <div className="prose-notes mt-2"><Markdown>{h.notes.thoughtProcess}</Markdown></div>
+                  </details>
+                )}
+              </div>
+            )}
+            {h.html !== undefined && (
+              <details className="mt-1">
+                <summary className="cursor-pointer py-1 text-pen">Code from this solve</summary>
+                {h.html ? (
+                  <div className="mt-2"><CodeBlock html={h.html} /></div>
+                ) : (
+                  <p className="mt-2 rounded-md bg-paper-2 p-4 text-soft">The source file is not available to this site right now.</p>
+                )}
+              </details>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
