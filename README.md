@@ -27,6 +27,7 @@ Requires Node 22+ and pnpm.
 pnpm install
 pnpm dev         # http://localhost:3000
 pnpm test        # Vitest
+pnpm test:e2e    # Playwright + axe against a fixture build (uses the installed Edge)
 pnpm compile     # next typegen + tsc
 pnpm lint
 pnpm build
