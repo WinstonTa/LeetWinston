@@ -16,6 +16,8 @@ export interface ProblemRow {
   langs: string[];
   /** Every calendar date with an accepted solve, in the index timezone. */
   dates: string[];
+  /** Accepted submissions of this problem, in any language. */
+  solveCount: number;
   /** Unix seconds of the latest solve. */
   lastAt: number;
   /** Calendar date of the latest solve, in the index timezone. */
@@ -32,10 +34,12 @@ const numericFirst = (a: string, b: string) => {
 export function buildRows(index: LeetcodeIndex): ProblemRow[] {
   const last = new Map<string, { at: number; date: string }>();
   const dates = new Map<string, Set<string>>();
+  const counts = new Map<string, number>();
   for (const a of index.activity) {
     const seen = last.get(a.slug);
     if (!seen || a.at > seen.at) last.set(a.slug, { at: a.at, date: a.date });
     dates.set(a.slug, (dates.get(a.slug) ?? new Set()).add(a.date));
+    counts.set(a.slug, (counts.get(a.slug) ?? 0) + 1);
   }
   return Object.entries(index.problems)
     .map(([slug, p]): ProblemRow => {
@@ -53,6 +57,7 @@ export function buildRows(index: LeetcodeIndex): ProblemRow[] {
         hasReasoning: Boolean(p.notes?.thoughtProcess),
         langs: Object.keys(p.solutions).sort(),
         dates: [...(dates.get(slug) ?? [])],
+        solveCount: counts.get(slug) ?? 0,
         lastAt: seen?.at ?? 0,
         lastDate: seen?.date ?? '',
       };
@@ -60,20 +65,16 @@ export function buildRows(index: LeetcodeIndex): ProblemRow[] {
     .sort((a, b) => b.lastAt - a.lastAt || numericFirst(a.frontendId, b.frontendId));
 }
 
-export interface Opening {
-  slug: string;
-  title: string;
-  takeaway: string;
-  date: string;
+export interface RecentSolve extends Pick<ProblemRow, 'slug' | 'title' | 'difficulty' | 'lastDate' | 'solveCount'> {
+  takeaway?: string;
 }
 
-/** The takeaway of the most recently solved problem that has one; the page opens with the author's own words. */
-export function pickOpening(rows: ProblemRow[], index: LeetcodeIndex): Opening | null {
-  for (const row of rows) {
-    const takeaway = index.problems[row.slug]?.notes?.takeaway?.trim();
-    if (takeaway) return { slug: row.slug, title: row.title, takeaway, date: row.lastDate };
-  }
-  return null;
+/** The last problems worked on. A problem solved again moves to the front; it is listed once. */
+export function recentSolves(rows: ProblemRow[], index: LeetcodeIndex, limit = 3): RecentSolve[] {
+  return rows.slice(0, limit).map(({ slug, title, difficulty, lastDate, solveCount }) => {
+    const takeaway = index.problems[slug]?.notes?.takeaway?.trim();
+    return { slug, title, difficulty, lastDate, solveCount, ...(takeaway ? { takeaway } : {}) };
+  });
 }
 
 export interface Filters {

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { LeetcodeIndex } from '../src/contract/types';
-import { NO_FILTERS, buildFacets, buildRows, filterRows, pickOpening } from '../src/lib/rows';
+import { NO_FILTERS, buildFacets, buildRows, filterRows, recentSolves } from '../src/lib/rows';
 
 const large = JSON.parse(readFileSync(path.resolve(__dirname, '..', 'fixtures', 'large.index.json'), 'utf8')) as LeetcodeIndex;
 const rows = buildRows(large);
@@ -28,18 +28,6 @@ describe('buildRows', () => {
   });
 });
 
-describe('pickOpening', () => {
-  it('uses the most recent problem that has a takeaway', () => {
-    const opening = pickOpening(rows, large);
-    const firstWith = rows.find((r) => large.problems[r.slug]!.notes?.takeaway?.trim())!;
-    expect(opening).toEqual({ slug: firstWith.slug, title: firstWith.title, takeaway: large.problems[firstWith.slug]!.notes!.takeaway!.trim(), date: firstWith.lastDate });
-  });
-
-  it('is null when nothing has a takeaway', () => {
-    const bare: LeetcodeIndex = { ...large, problems: Object.fromEntries(Object.entries(large.problems).map(([k, p]) => [k, { ...p, notes: undefined }])) };
-    expect(pickOpening(buildRows(bare), bare)).toBeNull();
-  });
-});
 
 describe('filterRows', () => {
   it('returns everything with no filters', () => {
@@ -81,5 +69,32 @@ describe('buildFacets', () => {
     expect(new Set(f.tags).size).toBe(f.tags.length);
     const count = (t: string) => rows.filter((r) => r.tags.includes(t)).length;
     for (let i = 1; i < f.tags.length; i++) expect(count(f.tags[i - 1]!)).toBeGreaterThanOrEqual(count(f.tags[i]!));
+  });
+});
+
+describe('recentSolves', () => {
+  const index = {
+    version: 1 as const,
+    timezone: 'UTC',
+    updatedAt: '2026-12-02T00:00:00.000Z',
+    problems: {
+      a: { frontendId: '1', title: 'A', difficulty: 'Easy' as const, tags: [], featured: false, solutions: {}, notes: { takeaway: ' learned ' } },
+      b: { frontendId: '2', title: 'B', difficulty: 'Hard' as const, tags: [], featured: false, solutions: {} },
+    },
+    activity: [
+      { slug: 'a', date: '2026-12-01', at: 1, lang: 'python3', submissionId: '1' },
+      { slug: 'b', date: '2026-12-01', at: 2, lang: 'python3', submissionId: '2' },
+      { slug: 'a', date: '2026-12-02', at: 3, lang: 'java', submissionId: '3' },
+    ],
+  };
+
+  it('moves a problem solved again to the front, listed once with its count', () => {
+    expect(recentSolves(buildRows(index), index).map((r) => [r.slug, r.solveCount, r.takeaway])).toEqual([
+      ['a', 2, 'learned'],
+      ['b', 1, undefined],
+    ]);
+  });
+  it('keeps only as many as asked', () => {
+    expect(recentSolves(buildRows(index), index, 1)).toHaveLength(1);
   });
 });

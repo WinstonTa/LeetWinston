@@ -10,7 +10,7 @@ export function DayPicker({ children }: { children: ReactNode }) {
   const pick = (event: MouseEvent) => {
     const day = (event.target as Element).closest('[data-day]')?.getAttribute('data-day');
     if (!day) return;
-    window.history.pushState(null, '', `/?day=${day}&view=all`);
+    window.history.pushState(null, '', `/solutions?day=${day}&view=all`);
     document.getElementById('problems')?.scrollIntoView();
   };
   return <div onClick={pick}>{children}</div>;

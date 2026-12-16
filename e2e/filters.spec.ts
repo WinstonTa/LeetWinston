@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const ledger = '#problems tbody a';
 
 test('a shared link opens filtered, and back returns to the same list', async ({ page }) => {
-  await page.goto('/?difficulty=Hard&view=all');
+  await page.goto('/solutions?difficulty=Hard&view=all');
   await expect(page.getByRole('button', { name: 'Hard', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#problems tbody td:nth-child(3)').first()).toHaveText('Hard');
 
@@ -18,14 +18,14 @@ test('a shared link opens filtered, and back returns to the same list', async ({
 });
 
 test('typing updates the address without losing characters', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/solutions');
   await page.getByRole('searchbox').pressSequentially('coin change', { delay: 10 });
   await expect(page.getByRole('searchbox')).toHaveValue('coin change');
   await expect(page).toHaveURL(/q=coin\+change/);
 });
 
 test('a topic and a heatmap day filter the list', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/solutions');
   await page.getByRole('link', { name: 'Greedy', exact: true }).click();
   await expect(page).toHaveURL(/topic=Greedy/);
   await expect(page.getByLabel('Topic', { exact: true })).toHaveValue('Greedy');
@@ -42,9 +42,26 @@ test('loads a filtered view and a problem without script errors', async ({ page 
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
 
-  await page.goto('/?difficulty=Medium&view=all');
+  await page.goto('/solutions?difficulty=Medium&view=all');
   await expect(page.getByRole('button', { name: 'Medium' })).toHaveAttribute('aria-pressed', 'true');
   await page.locator(ledger).first().click();
   await expect(page.getByRole('navigation', { name: 'Problems in this list' })).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('a filtered link from before the pages were split still opens', async ({ page }) => {
+  await page.goto('/?difficulty=Hard&view=all');
+  await expect(page).toHaveURL(/\/solutions\?difficulty=Hard&view=all/);
+});
+
+test('the theme switch flips the colors and is remembered', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/solutions');
+  const background = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  const light = await background();
+  await page.getByRole('switch', { name: 'Dark mode' }).click();
+  expect(await background()).not.toBe(light);
+  await page.reload();
+  await expect(page.getByRole('switch', { name: 'Dark mode' })).toBeChecked();
+  expect(await background()).not.toBe(light);
 });

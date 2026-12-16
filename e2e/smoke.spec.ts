@@ -5,7 +5,7 @@ const WIDTHS = [375, 768, 1280];
 const SCHEMES = ['light', 'dark'] as const;
 
 async function problemPath(page: Page): Promise<string> {
-  await page.goto('/');
+  await page.goto('/solutions');
   const href = await page.locator('tbody a').first().getAttribute('href');
   return href!;
 }
@@ -22,8 +22,14 @@ for (const width of WIDTHS) {
     test.describe(`${width}px ${colorScheme}`, () => {
       test.use({ viewport: { width, height: 800 }, colorScheme });
 
-      test('home fits and passes axe', async ({ page }) => {
+      test('the landing page fits and passes axe', async ({ page }) => {
         await page.goto('/');
+        await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+        await check(page);
+      });
+
+      test('the solutions page fits and passes axe', async ({ page }) => {
+        await page.goto('/solutions');
         await expect(page.getByRole('heading', { name: 'Problems', exact: true })).toBeVisible();
         await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
         await check(page);

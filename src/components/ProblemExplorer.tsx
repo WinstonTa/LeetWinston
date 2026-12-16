@@ -160,9 +160,9 @@ function Ledger({ rows, facets, hasFeatured, filters, onChange }: Props & { filt
                   <Link href={`/problems/${r.slug}`} onClick={() => saveTrail({ query, slugs: matches.map((m) => m.slug) })} className="font-medium text-ink underline decoration-rule underline-offset-4 hover:decoration-pen">
                     {r.title}
                   </Link>
-                  {(r.pattern || r.hasReasoning) && (
+                  {(r.pattern || r.hasReasoning || r.solveCount > 1) && (
                     <span className="mt-0.5 block text-soft">
-                      {[r.pattern, r.timeComplexity && `time ${r.timeComplexity}`, r.hasReasoning && 'reasoning written'].filter(Boolean).join(', ')}
+                      {[r.pattern, r.timeComplexity && `time ${r.timeComplexity}`, r.hasReasoning && 'reasoning written', r.solveCount > 1 && `solved ${r.solveCount} times`].filter(Boolean).join(', ')}
                     </span>
                   )}
                 </td>

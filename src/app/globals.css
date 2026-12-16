@@ -1,31 +1,29 @@
 @import "tailwindcss";
 
-/* Cool paper and ink-blue type. Difficulty gets its own three inks; the pen blue is for links and activity. */
+/* Polar day and polar night. `color-scheme` picks the half of each light-dark() pair; it follows
+   the system until the visitor uses the switch, which sets data-theme on <html>. */
 :root {
-  --paper: #edf0f5;
-  --paper-2: #dfe5ee;
-  --ink: #16213e;
-  --ink-soft: #4a5675;
-  --rule: #c5cee0;
-  --pen: #2b44d4;
-  --easy: #0f766e;
-  --medium: #8a5300;
-  --hard: #b42318;
+  color-scheme: light dark;
+  --paper: light-dark(#f3f8fa, #07151f);
+  --paper-2: light-dark(#e1eef2, #102736);
+  --ink: light-dark(#082032, #e8f4f7);
+  --ink-soft: light-dark(#40586a, #9db8c6);
+  --rule: light-dark(#bfd6de, #23465a);
+  --pen: light-dark(#00647d, #5cd0e0);
+  --signal: light-dark(#b83c07, #ff8a4c);
+  --on-signal: light-dark(#ffffff, #1c0a02);
+  --easy: light-dark(#0b7355, #4fd1b5);
+  --medium: light-dark(#85500a, #e3b341);
+  --hard: light-dark(#b42318, #ff8a7a);
+  /* Below the waterline: dark in both schemes, so its text is always light. */
+  --sea: light-dark(#0b4f6c, #0a2c42);
+  --sea-deep: light-dark(#062a41, #030d15);
+  --foam: #eaf7fa;
+  --foam-soft: #b5d8e2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0e1526;
-    --paper-2: #18223d;
-    --ink: #e6ebf7;
-    --ink-soft: #9aa7c7;
-    --rule: #2a3656;
-    --pen: #8ea2ff;
-    --easy: #4fd1b5;
-    --medium: #e3b341;
-    --hard: #ff8a7a;
-  }
-}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 @theme inline {
   --color-paper: var(--paper);
@@ -37,7 +35,13 @@
   --color-easy: var(--easy);
   --color-medium: var(--medium);
   --color-hard: var(--hard);
-  --font-sans: var(--font-geist-sans);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --color-sea: var(--sea);
+  --color-sea-deep: var(--sea-deep);
+  --color-foam: var(--foam);
+  --color-foam-soft: var(--foam-soft);
+  --font-sans: var(--font-display);
   --font-serif: var(--font-newsreader);
   --font-mono: var(--font-geist-mono);
 }
@@ -49,14 +53,17 @@ html {
 
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   font-variant-numeric: tabular-nums;
 }
 
-a {
-  color: var(--pen);
-  text-underline-offset: 3px;
+/* In the base layer so that utility classes on a link win. */
+@layer base {
+  a {
+    color: var(--pen);
+    text-underline-offset: 3px;
+  }
 }
 
 :focus-visible {
@@ -83,10 +90,7 @@ a {
   background: var(--paper-2) !important;
   border-radius: 3px;
 }
-.code .shiki span { color: var(--shiki-light); }
-@media (prefers-color-scheme: dark) {
-  .code .shiki span { color: var(--shiki-dark); }
-}
+.code .shiki span { color: light-dark(var(--shiki-light), var(--shiki-dark)); }
 
 /* Rendered markdown for the thought process. */
 .prose-notes { font-family: var(--font-serif), Georgia, serif; font-size: 1.1rem; line-height: 1.7; max-width: 62ch; }
@@ -104,3 +108,9 @@ a {
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.theme-knob { left: 2px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .theme-knob { left: 22px; }
+}
+:root[data-theme='dark'] .theme-knob { left: 22px; }

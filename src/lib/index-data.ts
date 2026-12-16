@@ -3,7 +3,7 @@ import type { Problem } from '@/contract/types';
 import { localDate } from '@/contract/dates';
 import { highlight } from './highlight';
 import { configFromEnv, loadIndex, loadSolutionSource, resolveRef } from './load-index';
-import { buildFacets, buildRows, pickOpening } from './rows';
+import { buildFacets, buildRows, recentSolves } from './rows';
 import { buildHeatmap, computeStreaks, summarize } from './stats';
 
 /** Tag on everything read from the repository; POST /api/revalidate expires it. */
@@ -40,7 +40,7 @@ export async function getSite() {
     heatmap: buildHeatmap(index, today),
     rows,
     facets: buildFacets(rows),
-    opening: pickOpening(rows, index),
+    recent: recentSolves(rows, index),
   };
 }
 

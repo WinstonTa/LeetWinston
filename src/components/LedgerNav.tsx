@@ -15,7 +15,7 @@ export function LedgerNav({ slug, problems }: { slug: string; problems: { slug: 
   return (
     <nav aria-label="Problems in this list" className="mt-16 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-rule pt-5">
       <span>{previous && <Link href={`/problems/${previous}`} rel="prev">Previous: {title(previous)}</Link>}</span>
-      <Link href={query ? `/?${query}#problems` : '/#problems'}>Back to the list</Link>
+      <Link href={query ? `/solutions?${query}#problems` : '/solutions#problems'}>Back to the list</Link>
       <span>{next && <Link href={`/problems/${next}`} rel="next">Next: {title(next)}</Link>}</span>
     </nav>
   );

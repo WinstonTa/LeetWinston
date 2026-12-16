@@ -33,7 +33,7 @@ export default function ProblemPage({ params }: PageProps<'/problems/[slug]'>) {
   // The shell is the same for every problem; only the body depends on the URL.
   return (
     <div className="mx-auto w-full max-w-6xl px-6 pb-24 pt-10">
-      <p><Link href="/">All problems</Link></p>
+      <p><Link href="/solutions">All problems</Link></p>
       <Suspense fallback={<p className="mt-8 text-soft">Loading the problem.</p>}>
         <ProblemBody params={params} />
       </Suspense>
