@@ -60,6 +60,27 @@ export const defaultDeps: LoadDeps = {
 
 const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
+async function request(url: string, accept: string, config: SourceConfig, deps: LoadDeps): Promise<Response> {
+  try {
+    return await deps.fetch(url, {
+      headers: {
+        Accept: accept,
+        'X-GitHub-Api-Version': '2022-11-28',
+        ...(config.token ? { Authorization: `Bearer ${config.token}` } : {}),
+      },
+    });
+  } catch (error) {
+    throw new IndexLoadError(`Could not reach GitHub: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+function httpError(status: number, what: string): IndexLoadError {
+  if (status === 401 || status === 403 || status === 429) {
+    return new IndexLoadError(`GitHub refused access to ${what} (${status}). Check GITHUB_TOKEN; without one, GitHub also limits requests per hour.`);
+  }
+  return new IndexLoadError(`GitHub returned ${status} for ${what}.`);
+}
+
 /** Fetches leetcode-index.json from the repository (or the fixture in development) and validates it. */
 export async function loadIndex(config: SourceConfig, deps: LoadDeps = defaultDeps): Promise<LeetcodeIndex> {
   if (!config.repo) {
@@ -70,43 +91,44 @@ export async function loadIndex(config: SourceConfig, deps: LoadDeps = defaultDe
 
   const ref = config.branch ? `?ref=${encodeURIComponent(config.branch)}` : '';
   const url = `https://api.github.com/repos/${config.repo}/contents/${INDEX_PATH}${ref}`;
-  let res: Response;
-  try {
-    res = await deps.fetch(url, {
-      headers: {
-        Accept: 'application/vnd.github.raw+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        ...(config.token ? { Authorization: `Bearer ${config.token}` } : {}),
-      },
-    });
-  } catch (error) {
-    throw new IndexLoadError(`Could not reach GitHub: ${error instanceof Error ? error.message : String(error)}`);
-  }
+  const res = await request(url, 'application/vnd.github.raw+json', config, deps);
   if (res.status === 404) {
     throw new IndexLoadError(`${config.repo} has no ${INDEX_PATH} (or the token cannot see the repository).`);
   }
-  if (res.status === 401 || res.status === 403) throw new IndexLoadError(`GitHub refused access to ${config.repo} (${res.status}). Check GITHUB_TOKEN.`);
-  if (!res.ok) throw new IndexLoadError(`GitHub returned ${res.status} for ${config.repo}.`);
+  if (!res.ok) throw httpError(res.status, config.repo);
   return parseIndex(await res.text(), `${config.repo}/${INDEX_PATH}`);
 }
 
-/** Raw text of a solution file in the repository, or null if it is not there (or in fixture mode). */
+/**
+ * The commit the branch points at now. Reading every file at this one commit keeps the index and
+ * the code from the same snapshot, and keeps raw.githubusercontent.com's cache from serving old files.
+ * Undefined in fixture mode, or for a malformed name (loadIndex reports that).
+ */
+export async function resolveRef(config: SourceConfig, deps: LoadDeps = defaultDeps): Promise<string | undefined> {
+  if (!config.repo || !REPO_RE.test(config.repo)) return undefined;
+  const url = `https://api.github.com/repos/${config.repo}/commits/${encodeURIComponent(config.branch ?? 'HEAD')}`;
+  const res = await request(url, 'application/vnd.github.sha', config, deps);
+  if (!res.ok) throw httpError(res.status, config.repo);
+  return (await res.text()).trim();
+}
+
+/**
+ * Raw text of a solution file, or null if the repository has no such file (or in fixture mode).
+ * Any other failure throws: a page published without its code is a broken page.
+ */
 export async function loadSolutionSource(config: SourceConfig, filePath: string, deps: LoadDeps = defaultDeps): Promise<string | null> {
   if (!config.repo || !REPO_RE.test(config.repo)) return null;
   // Paths come from the validated index (problems/<dir>/<file>); refuse anything that could escape.
   if (!/^problems\/[^/]+\/[^/]+$/.test(filePath) || filePath.includes('..')) return null;
-  const ref = config.branch ? `?ref=${encodeURIComponent(config.branch)}` : '';
-  const url = `https://api.github.com/repos/${config.repo}/contents/${filePath.split('/').map(encodeURIComponent).join('/')}${ref}`;
-  try {
-    const res = await deps.fetch(url, {
-      headers: {
-        Accept: 'application/vnd.github.raw+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        ...(config.token ? { Authorization: `Bearer ${config.token}` } : {}),
-      },
-    });
-    return res.ok ? await res.text() : null;
-  } catch {
-    return null;
-  }
+  const file = filePath.split('/').map(encodeURIComponent).join('/');
+  const ref = config.branch ? encodeURIComponent(config.branch) : undefined;
+  // Without a token the API allows 60 requests an hour, fewer than one per solution. The raw host
+  // has no such quota, but it cannot read a private repository, so a token goes through the API.
+  const url = config.token
+    ? `https://api.github.com/repos/${config.repo}/contents/${file}${ref ? `?ref=${ref}` : ''}`
+    : `https://raw.githubusercontent.com/${config.repo}/${ref ?? 'HEAD'}/${file}`;
+  const res = await request(url, 'application/vnd.github.raw+json', config, deps);
+  if (res.status === 404) return null;
+  if (!res.ok) throw httpError(res.status, `${config.repo}/${filePath}`);
+  return res.text();
 }

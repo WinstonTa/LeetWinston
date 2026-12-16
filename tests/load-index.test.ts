@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { IndexLoadError, configFromEnv, loadIndex, loadSolutionSource, parseIndex, type LoadDeps } from '../src/lib/load-index';
+import { IndexLoadError, configFromEnv, loadIndex, loadSolutionSource, parseIndex, resolveRef, type LoadDeps } from '../src/lib/load-index';
 
 const read = (name: string) => readFileSync(path.resolve(__dirname, '..', 'fixtures', name), 'utf8');
 const good = read('minimal.index.json');
@@ -92,12 +92,23 @@ describe('loadSolutionSource', () => {
   it('fetches a solution file as raw text', async () => {
     const d = deps(() => new Response('print(1)'));
     expect(await loadSolutionSource(cfg, 'problems/0001-two-sum/solution.py', d)).toBe('print(1)');
-    expect(d.fetch.mock.calls[0]![0]).toBe('https://api.github.com/repos/me/leetcode/contents/problems/0001-two-sum/solution.py');
+    expect(d.fetch.mock.calls[0]![0]).toBe('https://raw.githubusercontent.com/me/leetcode/HEAD/problems/0001-two-sum/solution.py');
   });
-  it('returns null for a missing file, a failed request, or fixture mode', async () => {
+  it('goes through the API with a token, so private repositories work', async () => {
+    const d = deps(() => new Response('print(1)'));
+    await loadSolutionSource({ ...cfg, token: 'secret', branch: 'abc123' }, 'problems/a/b.py', d);
+    expect(d.fetch.mock.calls[0]![0]).toBe('https://api.github.com/repos/me/leetcode/contents/problems/a/b.py?ref=abc123');
+  });
+  it('returns null for a missing file or fixture mode', async () => {
     expect(await loadSolutionSource(cfg, 'problems/a/b.py', deps(() => new Response('', { status: 404 })))).toBeNull();
-    expect(await loadSolutionSource(cfg, 'problems/a/b.py', { fetch: async () => Promise.reject(new Error('x')), readFixture: async () => '' })).toBeNull();
     expect(await loadSolutionSource({ allowFixture: true }, 'problems/a/b.py', deps(() => new Response('x')))).toBeNull();
+  });
+  it.each([403, 429, 500])('fails on HTTP %i rather than publishing a page without its code', async (status) => {
+    await expect(loadSolutionSource(cfg, 'problems/a/b.py', deps(() => new Response('', { status })))).rejects.toThrow(IndexLoadError);
+  });
+  it('fails when GitHub cannot be reached', async () => {
+    const d: LoadDeps = { fetch: async () => Promise.reject(new Error('offline')), readFixture: async () => '' };
+    await expect(loadSolutionSource(cfg, 'problems/a/b.py', d)).rejects.toThrow(/offline/);
   });
   it('refuses paths outside problems/<dir>/<file>', async () => {
     const d = deps(() => new Response('secret'));
@@ -105,5 +116,26 @@ describe('loadSolutionSource', () => {
       expect(await loadSolutionSource(cfg, bad, d)).toBeNull();
     }
     expect(d.fetch).not.toHaveBeenCalled();
+  });
+});
+
+describe('resolveRef', () => {
+  const cfg = { repo: 'me/leetcode', allowFixture: false };
+  it('resolves the branch, or the default branch, to a commit', async () => {
+    const d = deps(() => new Response('abc123\n'));
+    expect(await resolveRef(cfg, d)).toBe('abc123');
+    expect(await resolveRef({ ...cfg, branch: 'data' }, d)).toBe('abc123');
+    expect(d.fetch.mock.calls.map((c) => c[0])).toEqual([
+      'https://api.github.com/repos/me/leetcode/commits/HEAD',
+      'https://api.github.com/repos/me/leetcode/commits/data',
+    ]);
+  });
+  it('asks nothing in fixture mode', async () => {
+    const d = deps(() => new Response(''));
+    expect(await resolveRef({ allowFixture: true }, d)).toBeUndefined();
+    expect(d.fetch).not.toHaveBeenCalled();
+  });
+  it('explains a rate limit', async () => {
+    await expect(resolveRef(cfg, deps(() => new Response('', { status: 403 })))).rejects.toThrow(/limits requests/);
   });
 });

@@ -2,9 +2,22 @@ import { cacheLife } from 'next/cache';
 import type { Problem } from '@/contract/types';
 import { localDate } from '@/contract/dates';
 import { highlight } from './highlight';
-import { configFromEnv, loadIndex, loadSolutionSource } from './load-index';
+import { configFromEnv, loadIndex, loadSolutionSource, resolveRef } from './load-index';
 import { buildFacets, buildRows, pickOpening } from './rows';
 import { buildHeatmap, computeStreaks, summarize } from './stats';
+
+/**
+ * The index and the commit it was read at, fetched once and shared by every page. The token stays
+ * out of the return value, which is what gets cached.
+ */
+async function getSnapshot() {
+  'use cache';
+  cacheLife('hours');
+  const config = configFromEnv(process.env);
+  const ref = await resolveRef(config);
+  const index = await loadIndex({ ...config, branch: ref ?? config.branch });
+  return { index, ref };
+}
 
 /**
  * Everything the home page shows, derived once and cached for an hour. A bad or unreachable
@@ -13,7 +26,7 @@ import { buildHeatmap, computeStreaks, summarize } from './stats';
 export async function getSite() {
   'use cache';
   cacheLife('hours');
-  const index = await loadIndex(configFromEnv(process.env));
+  const { index } = await getSnapshot();
   const today = localDate(Math.floor(Date.now() / 1000), index.timezone);
   const rows = buildRows(index);
   return {
@@ -30,7 +43,7 @@ export async function getSite() {
 export async function getSlugs(): Promise<string[]> {
   'use cache';
   cacheLife('hours');
-  return Object.keys((await loadIndex(configFromEnv(process.env))).problems);
+  return Object.keys((await getSnapshot()).index.problems);
 }
 
 export interface SolutionView {
@@ -58,9 +71,11 @@ export interface Attempt {
 export async function getProblem(slug: string) {
   'use cache';
   cacheLife('hours');
-  const config = configFromEnv(process.env);
-  const index = await loadIndex(config);
-  const problem: Problem | undefined = index.problems[slug];
+  const { index, ref } = await getSnapshot();
+  const env = configFromEnv(process.env);
+  const config = { ...env, branch: ref ?? env.branch };
+  // The slug comes from the URL, so "constructor" and friends must not reach the prototype.
+  const problem: Problem | undefined = Object.hasOwn(index.problems, slug) ? index.problems[slug] : undefined;
   if (!problem) return null;
 
   const solutions: SolutionView[] = await Promise.all(
