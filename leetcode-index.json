@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-16T09:22:03.602Z",
+  "updatedAt": "2026-12-16T13:55:07.136Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -64,6 +64,38 @@
         "thoughtProcess": "Roman to Integer new data format test LeetResume and LeetWinston",
         "timeComplexity": "O(n^2)",
         "updatedAt": "2026-12-16T09:22:03.602Z"
+      }
+    },
+    "add-two-numbers": {
+      "frontendId": "2",
+      "questionId": "2",
+      "title": "Add Two Numbers",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Math",
+        "Recursion"
+      ],
+      "featured": false,
+      "solutions": {
+        "python3": {
+          "path": "problems/0002-add-two-numbers/solution.py",
+          "submittedAt": 1797429253,
+          "submissionId": "2218454811",
+          "runtime": "3 ms",
+          "memory": "19.2 MB",
+          "runtimePercentile": 84.3084,
+          "memoryPercentile": 69.1753,
+          "percentilesAt": 1797429255
+        }
+      },
+      "notes": {
+        "pattern": "Math",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Arbitrary tests for the LeetResume extension",
+        "thoughtProcess": "Demo solution for 2. Add two numbers",
+        "timeComplexity": "O(n)",
+        "updatedAt": "2026-12-16T13:55:07.136Z"
       }
     }
   },
@@ -149,6 +181,26 @@
         "thoughtProcess": "Roman to Integer new data format test LeetResume and LeetWinston",
         "timeComplexity": "O(n^2)",
         "updatedAt": "2026-12-16T09:22:03.602Z"
+      }
+    },
+    {
+      "slug": "add-two-numbers",
+      "date": "2026-12-16",
+      "at": 1797429253,
+      "lang": "python3",
+      "submissionId": "2218454811",
+      "attempts": 1,
+      "elapsedSec": 62,
+      "path": "problems/0002-add-two-numbers/attempts/2218454811.py",
+      "runtime": "3 ms",
+      "memory": "19.2 MB",
+      "notes": {
+        "pattern": "Math",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Arbitrary tests for the LeetResume extension",
+        "thoughtProcess": "Demo solution for 2. Add two numbers",
+        "timeComplexity": "O(n)",
+        "updatedAt": "2026-12-16T13:55:07.136Z"
       }
     }
   ]
