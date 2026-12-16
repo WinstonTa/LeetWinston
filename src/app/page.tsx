@@ -27,7 +27,7 @@ export default async function Home() {
             ))}
           </nav>
         </div>
-        <p className="text-soft">{SITE.tagline}</p>
+        <p className="max-w-[62ch] text-soft">{SITE.tagline}</p>
       </header>
 
       <main className="mt-14 space-y-16">

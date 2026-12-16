@@ -1,7 +1,7 @@
 /** Who the site is about. Edit the words and links here. */
 export const SITE = {
   name: 'Winston Ta',
-  tagline: 'LeetCode solutions, and how I got to them.',
+  tagline: "LeetWinston: Winston's technical exploration into the beauty of code and data structures, working down the complex iceberg of technical depth and excellence",
   description: 'The LeetCode problems Winston Ta has solved, with the thought process and methodology behind each solution.',
   /** Shown in the header, in this order. Add LinkedIn or the extension's store page here. */
   links: [{ label: 'GitHub', href: 'https://github.com/WinstonTa' }],
