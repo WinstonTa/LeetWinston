@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DayPicker } from '@/components/DayPicker';
 import { DifficultyBar } from '@/components/Difficulty';
@@ -6,6 +7,9 @@ import { ProblemExplorer } from '@/components/ProblemExplorer';
 import { Topics } from '@/components/Topics';
 import { formatDate, plural } from '@/lib/format';
 import { getSite } from '@/lib/index-data';
+import { SITE } from '@/lib/site';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default async function Home() {
   const site = await getSite();
@@ -15,8 +19,15 @@ export default async function Home() {
   return (
     <div className="mx-auto w-full max-w-5xl px-6 pb-24 pt-10">
       <header>
-        <p className="font-serif text-xl font-semibold">Winston Ta</p>
-        <p className="text-soft">LeetCode solutions, and how I got to them.</p>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <p className="font-serif text-xl font-semibold">{SITE.name}</p>
+          <nav aria-label="Elsewhere" className="flex gap-4">
+            {SITE.links.map((l) => (
+              <a key={l.href} href={l.href}>{l.label}</a>
+            ))}
+          </nav>
+        </div>
+        <p className="text-soft">{SITE.tagline}</p>
       </header>
 
       <main className="mt-14 space-y-16">
@@ -27,7 +38,7 @@ export default async function Home() {
             {opening ? (
               <figure>
                 {/* The takeaway is the visual headline; this names the page for assistive technology. */}
-                <h1 className="sr-only">LeetCode problems solved by Winston Ta</h1>
+                <h1 className="sr-only">LeetCode problems solved by {SITE.name}</h1>
                 <blockquote className="max-w-[26ch] font-serif text-4xl leading-[1.15] sm:text-5xl">{opening.takeaway}</blockquote>
                 <figcaption className="mt-5 text-soft">
                   From my notes on{' '}

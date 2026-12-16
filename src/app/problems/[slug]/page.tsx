@@ -16,12 +16,14 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<'/problems/[slug]'>): Promise<Metadata> {
-  const data = await getProblem((await params).slug);
+  const { slug } = await params;
+  const data = await getProblem(slug);
   if (!data) return {};
   const { problem } = data;
   return {
     title: `${problem.frontendId}. ${problem.title}`,
     description: problem.notes?.takeaway ?? `Solutions and reasoning for ${problem.title}.`,
+    alternates: { canonical: `/problems/${slug}` },
   };
 }
 

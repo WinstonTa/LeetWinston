@@ -54,6 +54,7 @@ Engineering conventions (commit format, tests, branching) are in [GITHUB_BEST_PR
 | `LEETCODE_INDEX_REPO` | `owner/repo` that LeetResume writes to. Required for production builds. |
 | `LEETCODE_INDEX_BRANCH` | Branch to read. Defaults to the repository's default branch. |
 | `GITHUB_TOKEN` | Read-only token. Required if the repository is private, and recommended if it is public: without one GitHub allows 60 API requests per hour per IP address, which shared build hosts can use up. |
+| `SITE_URL` | Public address, used in share cards and the sitemap. On Vercel the production domain is picked up without it. |
 | `REVALIDATE_SECRET` | Long random string that protects `POST /api/revalidate`. Without it the route is off. |
 | `LEETWINSTON_ALLOW_FIXTURE` | Set to `1` to let a production build use the bundled fixture, for previews. |
 
