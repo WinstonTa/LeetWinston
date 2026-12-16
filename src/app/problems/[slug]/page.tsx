@@ -6,7 +6,7 @@ import Markdown from 'react-markdown';
 import { CodeBlock } from '@/components/CodeBlock';
 import { DifficultyLabel } from '@/components/Difficulty';
 import { LedgerNav } from '@/components/LedgerNav';
-import { formatDate, percentileText, plural } from '@/lib/format';
+import { formatDate, percentileText, solveSummary } from '@/lib/format';
 import { getProblem, getSite, getSlugs } from '@/lib/index-data';
 import { langLabel } from '@/lib/langs';
 import { staticParams } from '@/lib/static-params';
@@ -113,9 +113,25 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
                   <dd>{history[0].failedStatuses.join(', ')}</dd>
                 </>
               )}
-              {history.length > 1 && (<><dt className="text-soft">Solved</dt><dd>{plural(history.length, 'time')}</dd></>)}
             </dl>
           </section>
+
+          {history.length > 1 && (
+            <section aria-labelledby="history">
+              <h2 id="history" className="mb-2 text-2xl font-semibold">Solved {history.length} times</h2>
+              <p className="mb-4 max-w-[62ch] text-soft">Newest first. The code and notes on this page are from the latest solve in each language.</p>
+              <ol className="max-w-md space-y-3">
+                {history.map((h) => (
+                  <li key={h.submissionId} className="border-l-2 border-rule pl-3">
+                    <p className="font-medium">
+                      {formatDate(h.date)} in {langLabel(h.lang)}
+                    </p>
+                    <p className="text-soft">{solveSummary(h)}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
         </div>
 
         <section aria-labelledby="code" className="min-w-0">

@@ -64,6 +64,7 @@ export interface SolutionView {
 }
 
 export interface Attempt {
+  submissionId: string;
   date: string;
   lang: string;
   attempts?: number;
@@ -102,7 +103,7 @@ export async function getProblem(slug: string) {
 
   const history: Attempt[] = index.activity
     .filter((a) => a.slug === slug)
-    .map((a) => ({ date: a.date, lang: a.lang, attempts: a.attempts, failedStatuses: a.failedStatuses ?? [], elapsedSec: a.elapsedSec }))
+    .map((a) => ({ submissionId: a.submissionId, date: a.date, lang: a.lang, attempts: a.attempts, failedStatuses: a.failedStatuses ?? [], elapsedSec: a.elapsedSec }))
     .reverse();
 
   return { slug, problem, solutions, history };
