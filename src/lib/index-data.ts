@@ -1,10 +1,13 @@
-import { cacheLife } from 'next/cache';
+import { cacheLife, cacheTag } from 'next/cache';
 import type { Problem } from '@/contract/types';
 import { localDate } from '@/contract/dates';
 import { highlight } from './highlight';
 import { configFromEnv, loadIndex, loadSolutionSource, resolveRef } from './load-index';
 import { buildFacets, buildRows, pickOpening } from './rows';
 import { buildHeatmap, computeStreaks, summarize } from './stats';
+
+/** Tag on everything read from the repository; POST /api/revalidate expires it. */
+export const INDEX_TAG = 'leetcode-index';
 
 /**
  * The index and the commit it was read at, fetched once and shared by every page. The token stays
@@ -13,6 +16,7 @@ import { buildHeatmap, computeStreaks, summarize } from './stats';
 async function getSnapshot() {
   'use cache';
   cacheLife('hours');
+  cacheTag(INDEX_TAG);
   const config = configFromEnv(process.env);
   const ref = await resolveRef(config);
   const index = await loadIndex({ ...config, branch: ref ?? config.branch });
