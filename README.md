@@ -1,94 +1,33 @@
+<div align="center">
+
 # LeetWinston
 
-Interactive frontend resume for technical recruiters to view the LeetCode problems that Winston Ta has solved, as well as his thought process and technical methodology.
+**See how Winston Ta solves LeetCode problems: the code, and the reasoning behind it.**
 
-> **Status:** deployed at [leetwinston.vercel.app](https://leetwinston.vercel.app). The about, solutions and per-problem pages build from the real submissions repository ([WinstonTa/LeetWinston](https://github.com/WinstonTa/LeetWinston)). See [Roadmap](#roadmap).
+![Next.js 16](https://img.shields.io/badge/Next.js-16-4285F4)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)
 
-## How it works
+[![Live site](https://img.shields.io/badge/Live%20site-Open-4285F4?style=for-the-badge)](https://leetwinston.vercel.app)
 
-LeetWinston is the reader half of a two-repo system. The [LeetResume](https://github.com/WinstonTa/LeetResume) Chrome extension captures accepted LeetCode submissions and writes them, plus notes on the reasoning, to a submissions repository as `leetcode-index.json`. This site reads that file **at build time on the server**, so visitors never touch the GitHub API.
+[Features](#features) · [Progress](#leetcode-progress) · [Run it locally](#run-it-locally) · [How it works](#how-it-works) · [Deployment](docs/DEPLOYMENT.md)
 
-The two repos share only the JSON contract. LeetResume owns the schema and fixtures; this repo vendors them into `src/contract/` and `fixtures/` with:
+</div>
 
-```powershell
-pnpm contract:sync            # copies from the sibling ../../LeetResume/LeetResume checkout
-pnpm contract:sync <path>     # or from an explicit path
-```
+LeetWinston is a portfolio site for technical recruiters. Every accepted LeetCode submission is committed to this repository with notes on the thought process, and the site turns those commits into a history you can browse.
 
-Vendored files carry a "do not edit" banner. A test validates every fixture on each run so drift fails CI instead of production.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home-dark.png">
+  <img src="docs/assets/home-light.png" alt="The LeetWinston landing page: the headline 'Every solve is a commit' above the first step of a commit timeline">
+</picture>
 
-Totals, the Easy/Medium/Hard split and streaks are **derived here** from `problems` and `activity`, never stored in the index.
+## Features
 
-## Development
-
-Requires Node 22+ and pnpm.
-
-```powershell
-pnpm install
-pnpm dev         # http://localhost:3000
-pnpm test        # Vitest
-pnpm test:e2e    # Playwright + axe against a fixture build (uses the installed Edge)
-pnpm compile     # next typegen + tsc
-pnpm lint
-pnpm build
-```
-
-Stack: Next.js (App Router), TypeScript, Tailwind CSS, Shiki, Vitest, Playwright with axe.
-
-Engineering conventions (commit format, tests, branching) are in [GITHUB_BEST_PRACTICES.md](GITHUB_BEST_PRACTICES.md).
-
-## Roadmap
-
-- [x] Next.js scaffold, vendored contract, fixture validation test
-- [x] Build-time index fetch (authenticated, validated, fails the build on a bad index)
-- [x] Derived stats: totals, difficulty split, streak (with tests against the fixtures)
-- [x] Summary, activity heatmap, topic chart
-- [x] Featured/full toggle with search and difficulty, topic, pattern and language filters
-- [x] Problem pages: reasoning beside pre-rendered, highlighted solutions (a page rather than a drawer, so each problem has a shareable link)
-- [x] On-demand revalidation so a new submission shows up without a deploy
-- [x] Shareable filters, share cards, sitemap, and browser checks at phone, tablet and desktop widths
-- [ ] Deploy, then add screenshots here
-
-## Using the site
-
-- Filters live in the address, so any view can be shared: `?difficulty=Hard&topic=Array&view=all`. Also `q`, `pattern`, `lang`, `day` (YYYY-MM-DD) and `reasoning=1`.
-- A topic bar or a day on the heatmap filters the list. Previous and next on a problem page follow the list you came from.
-- Ctrl+K (⌘K) focuses search.
-
-Name, tagline and header links are in [src/lib/site.ts](src/lib/site.ts).
-
-## Configuration
-
-| Variable | Purpose |
-| --- | --- |
-| `LEETCODE_INDEX_REPO` | `owner/repo` that LeetResume writes to. Required for production builds. |
-| `LEETCODE_INDEX_BRANCH` | Branch to read. Defaults to the repository's default branch. |
-| `GITHUB_TOKEN` | Read-only token. Required if the repository is private, and recommended if it is public: without one GitHub allows 60 API requests per hour per IP address, which shared build hosts can use up. |
-| `SITE_URL` | Public address, used in share cards and the sitemap. On Vercel the production domain is picked up without it. |
-| `REVALIDATE_SECRET` | Long random string that protects `POST /api/revalidate`. Without it the route is off. |
-| `LEETWINSTON_ALLOW_FIXTURE` | Set to `1` to let a production build use the bundled fixture, for previews. |
-
-In development with no repository set, the site renders the large fixture. A bad or unreachable index, or a solution file that cannot be fetched, fails the build instead of publishing a broken site (a file that is simply missing shows a note in its place). The index and the code are read at the same commit. Pages are cached for an hour, so a new submission shows up within that window.
-
-## Showing new submissions sooner
-
-LeetResume commits to the repository this site is built from, so a host that deploys on every push to `main` (Vercel's Git integration does) already publishes each new solve. Where that is not the case (another submissions repository, or automatic deploys turned off), call the site instead. The next visit rebuilds the pages in the background, and the one after shows the change.
-
-Either add a webhook to the submissions repository (**Settings, Webhooks**): payload URL `https://<site>/api/revalidate`, content type `application/json`, secret equal to `REVALIDATE_SECRET`, just the push event. Or add a GitHub Action there, with the same value saved as an Actions secret:
-
-```yaml
-# .github/workflows/revalidate.yml
-on:
-  push:
-    branches: [main]
-jobs:
-  revalidate:
-    runs-on: ubuntu-latest
-    steps:
-      - run: curl --fail -X POST -H "Authorization: Bearer $SECRET" https://<site>/api/revalidate
-        env:
-          SECRET: ${{ secrets.REVALIDATE_SECRET }}
-```
+- **Read the reasoning beside the code**, with pattern, time and space complexity, and a takeaway.
+- **Follow repeat solves**: each problem page lists every accepted attempt.
+- **See progress at a glance**: recent solves, an activity heatmap, streaks and topics practiced.
+- **Filter the list** by difficulty, topic, pattern, language or day, or search it with Ctrl+K (⌘K).
+- **Share any view.** Filters live in the address, such as [Easy problems](https://leetwinston.vercel.app/solutions?difficulty=Easy).
+- **Read it anywhere**: light and dark themes, on phone, tablet and desktop.
 
 <!-- LEETRESUME:START -->
 <!-- Generated by LeetResume. Anything between these markers is overwritten on the next sync. -->
@@ -101,3 +40,65 @@ jobs:
 | 13 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/) | Easy | Hash Table, Math, String | [python3](problems/0013-roman-to-integer/solution.py) | 3 | 2026-12-16 |
 | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | Array, Hash Table | [python3](problems/0001-two-sum/solution.py) | 4 | 2026-12-15 |
 <!-- LEETRESUME:END -->
+
+## Run it locally
+
+You need [Node](https://nodejs.org) 22 or later and [pnpm](https://pnpm.io). With no configuration, the site shows bundled sample data.
+
+```powershell
+git clone https://github.com/WinstonTa/LeetWinston.git
+```
+
+```powershell
+cd LeetWinston
+```
+
+```powershell
+pnpm install
+```
+
+```powershell
+pnpm dev
+```
+
+Then open [localhost:3000](http://localhost:3000). To point the site at your own submissions or host it, see [deployment and configuration](docs/DEPLOYMENT.md).
+
+## Development
+
+| Command | What it does |
+| --- | --- |
+| `pnpm test` | Unit tests (Vitest) |
+| `pnpm test:e2e` | Browser and accessibility tests (Playwright and axe, using the installed Microsoft Edge) |
+| `pnpm compile` | Type check |
+| `pnpm lint` | Lint |
+| `pnpm build` | Production build. Needs `LEETCODE_INDEX_REPO`, see [deployment](docs/DEPLOYMENT.md). |
+| `pnpm contract:sync` | Copy the data format from a local LeetResume checkout |
+
+Commit, testing and branching conventions are in [GITHUB_BEST_PRACTICES.md](GITHUB_BEST_PRACTICES.md).
+
+## How it works
+
+```
+LeetCode  ──►  LeetResume extension  ──►  this repository  ──►  LeetWinston site
+accepted       commits code and notes     leetcode-index.json    built on the server
+```
+
+- **Two projects, one format.** [LeetResume](https://github.com/WinstonTa/LeetResume) writes the data and this site reads it. A test checks the sample data against the shared schema, so the two cannot drift apart unnoticed.
+- **Visitors never call GitHub.** The data is read on the server, and code is highlighted there too.
+- **A broken index never ships.** The build fails instead.
+
+This repository holds both the site and the solutions it displays:
+
+```
+problems/             solution code, written by LeetResume
+leetcode-index.json   every problem, solve and note, written by LeetResume
+src/                  the site
+tests/, e2e/          unit and browser tests
+```
+
+<!-- USER: Add a "Why I built this" section in your own words: what you want a recruiter to take from this site. -->
+
+## Roadmap
+
+- Add more links to the site header, such as LinkedIn.
+- Link to LeetResume from the site's landing page.
