@@ -2,7 +2,7 @@
 
 Interactive frontend resume for technical recruiters to view the LeetCode problems that Winston Ta has solved, as well as his thought process and technical methodology.
 
-> **Status:** first UI version. The home page and per-problem pages are built against the fixtures; it has not yet been pointed at a real submissions repository. See [Roadmap](#roadmap).
+> **Status:** first UI version. The home page and per-problem pages build from the real submissions repository ([WinstonTa/LeetWinston](https://github.com/WinstonTa/LeetWinston)). See [Roadmap](#roadmap).
 
 ## How it works
 
@@ -52,7 +52,7 @@ Engineering conventions (commit format, tests, branching) are in [GITHUB_BEST_PR
 | --- | --- |
 | `LEETCODE_INDEX_REPO` | `owner/repo` that LeetResume writes to. Required for production builds. |
 | `LEETCODE_INDEX_BRANCH` | Branch to read. Defaults to the repository's default branch. |
-| `GITHUB_TOKEN` | Read-only token, needed only if the repository is private. |
+| `GITHUB_TOKEN` | Read-only token. Required if the repository is private, and recommended if it is public: without one GitHub allows 60 API requests per hour per IP address, which shared build hosts can use up. |
 | `LEETWINSTON_ALLOW_FIXTURE` | Set to `1` to let a production build use the bundled fixture, for previews. |
 
-In development with no repository set, the site renders the large fixture. A bad or unreachable index fails the build instead of publishing a broken site. Pages are cached for an hour, so a new submission shows up within that window.
+In development with no repository set, the site renders the large fixture. A bad or unreachable index, or a solution file that cannot be fetched, fails the build instead of publishing a broken site (a file that is simply missing shows a note in its place). The index and the code are read at the same commit. Pages are cached for an hour, so a new submission shows up within that window.
