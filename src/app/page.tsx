@@ -19,39 +19,45 @@ export default async function Home() {
       </header>
 
       <main className="mt-14 space-y-16">
-        {opening ? (
-          <figure>
-            <blockquote className="max-w-[26ch] font-serif text-4xl leading-[1.15] sm:text-5xl">{opening.takeaway}</blockquote>
-            <figcaption className="mt-5 text-soft">
-              From my notes on{' '}
-              <Link href={`/problems/${opening.slug}`}>{opening.title}</Link>, solved {formatDate(opening.date)}.
-            </figcaption>
-          </figure>
+        {summary.solved === 0 ? (
+          <h1 className="max-w-[22ch] font-serif text-4xl leading-[1.15] sm:text-5xl">No problems here yet. The first solve will show up on this page.</h1>
         ) : (
-          <h1 className="max-w-[22ch] font-serif text-4xl leading-[1.15] sm:text-5xl">Problems I have solved, and the reasoning behind them.</h1>
+          <>
+            {opening ? (
+              <figure>
+                <blockquote className="max-w-[26ch] font-serif text-4xl leading-[1.15] sm:text-5xl">{opening.takeaway}</blockquote>
+                <figcaption className="mt-5 text-soft">
+                  From my notes on{' '}
+                  <Link href={`/problems/${opening.slug}`}>{opening.title}</Link>, solved {formatDate(opening.date)}.
+                </figcaption>
+              </figure>
+            ) : (
+              <h1 className="max-w-[22ch] font-serif text-4xl leading-[1.15] sm:text-5xl">Problems I have solved, and the reasoning behind them.</h1>
+            )}
+
+            <section aria-label="Summary" className="max-w-3xl space-y-4">
+              <p className="text-lg">
+                {plural(summary.solved, 'problem')} solved: {Easy} easy, {Medium} medium, {Hard} hard.{' '}
+                {summary.withNotes > 0 && <>I have written out my reasoning for {summary.withNotes}. </>}
+                {streaks.longest > 1 && <>Longest streak: {plural(streaks.longest, 'day')}{streaks.current > 1 ? `, and ${streaks.current} days running now` : ''}.</>}
+              </p>
+              <DifficultyBar counts={summary.byDifficulty} />
+            </section>
+
+            <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+              <section aria-labelledby="activity-heading">
+                <h2 id="activity-heading" className="mb-4 font-serif text-2xl font-semibold">Activity</h2>
+                <Heatmap weeks={site.heatmap} />
+              </section>
+              <section aria-labelledby="topics-heading">
+                <h2 id="topics-heading" className="mb-4 font-serif text-2xl font-semibold">Topics practiced</h2>
+                <Topics topics={summary.topics} />
+              </section>
+            </div>
+
+            <ProblemExplorer rows={site.rows} facets={site.facets} hasFeatured={site.rows.some((r) => r.featured)} />
+          </>
         )}
-
-        <section aria-label="Summary" className="max-w-3xl space-y-4">
-          <p className="text-lg">
-            {plural(summary.solved, 'problem')} solved: {Easy} easy, {Medium} medium, {Hard} hard.{' '}
-            {summary.withNotes > 0 && <>I have written out my reasoning for {summary.withNotes}. </>}
-            {streaks.longest > 1 && <>Longest streak: {plural(streaks.longest, 'day')}{streaks.current > 1 ? `, and ${streaks.current} days running now` : ''}.</>}
-          </p>
-          <DifficultyBar counts={summary.byDifficulty} />
-        </section>
-
-        <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
-          <section aria-labelledby="activity-heading">
-            <h2 id="activity-heading" className="mb-4 font-serif text-2xl font-semibold">Activity</h2>
-            <Heatmap weeks={site.heatmap} />
-          </section>
-          <section aria-labelledby="topics-heading">
-            <h2 id="topics-heading" className="mb-4 font-serif text-2xl font-semibold">Topics practiced</h2>
-            <Topics topics={summary.topics} />
-          </section>
-        </div>
-
-        <ProblemExplorer rows={site.rows} facets={site.facets} hasFeatured={site.rows.some((r) => r.featured)} />
       </main>
     </div>
   );

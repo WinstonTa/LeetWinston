@@ -7,9 +7,10 @@ import { DifficultyLabel } from '@/components/Difficulty';
 import { formatDate, percentileText, plural } from '@/lib/format';
 import { getProblem, getSlugs } from '@/lib/index-data';
 import { langLabel } from '@/lib/langs';
+import { staticParams } from '@/lib/static-params';
 
 export async function generateStaticParams() {
-  return (await getSlugs()).map((slug) => ({ slug }));
+  return staticParams(await getSlugs());
 }
 
 export async function generateMetadata({ params }: PageProps<'/problems/[slug]'>): Promise<Metadata> {
