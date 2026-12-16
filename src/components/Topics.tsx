@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Count } from '@/lib/stats';
 
 /** The most-practiced topics as plain ranked bars; the numbers are printed, so color carries nothing. */
@@ -8,7 +9,9 @@ export function Topics({ topics, limit = 10 }: { topics: Count[]; limit?: number
     <ul className="space-y-1.5">
       {shown.map((t) => (
         <li key={t.name} className="grid grid-cols-[12rem_1fr_2rem] items-center gap-3">
-          <span>{t.name}</span>
+          <Link href={`/?${new URLSearchParams({ topic: t.name, view: 'all' })}#problems`} className="text-ink underline decoration-rule hover:decoration-pen">
+            {t.name}
+          </Link>
           <span className="h-2 rounded-sm bg-paper-2" aria-hidden>
             <span className="block h-full rounded-sm bg-pen" style={{ width: `${(t.count / max) * 100}%` }} />
           </span>

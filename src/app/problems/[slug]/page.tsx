@@ -3,9 +3,11 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import Markdown from 'react-markdown';
+import { CodeBlock } from '@/components/CodeBlock';
 import { DifficultyLabel } from '@/components/Difficulty';
+import { LedgerNav } from '@/components/LedgerNav';
 import { formatDate, percentileText, plural } from '@/lib/format';
-import { getProblem, getSlugs } from '@/lib/index-data';
+import { getProblem, getSite, getSlugs } from '@/lib/index-data';
 import { langLabel } from '@/lib/langs';
 import { staticParams } from '@/lib/static-params';
 
@@ -40,6 +42,7 @@ export default function ProblemPage({ params }: PageProps<'/problems/[slug]'>) {
 async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['params'] }) {
   const data = await getProblem((await params).slug);
   if (!data) notFound();
+  const ledger = (await getSite()).rows.map((r) => ({ slug: r.slug, title: r.title }));
   const { problem, solutions, history } = data;
   const notes = problem.notes;
 
@@ -131,7 +134,7 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
                   </p>
                 )}
                 {s.html ? (
-                  <div className="code mt-3" dangerouslySetInnerHTML={{ __html: s.html }} />
+                  <CodeBlock html={s.html} />
                 ) : (
                   <p className="mt-3 rounded-[3px] bg-paper-2 p-4 text-soft">The source file is not available to this site right now.</p>
                 )}
@@ -140,6 +143,8 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
           </div>
         </section>
       </div>
+
+      <LedgerNav slug={data.slug} problems={ledger} />
     </>
   );
 }

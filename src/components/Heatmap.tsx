@@ -48,7 +48,7 @@ function Grid({ weeks, period, className }: { weeks: HeatmapDay[][]; period: str
       ))}
       {weeks.map((week, w) =>
         week.map((day, d) => (
-          <rect key={day.date} x={LEFT + w * STEP} y={TOP + d * STEP} width={CELL} height={CELL} rx={2} className={`heat-${level(day.count)}`}>
+          <rect key={day.date} x={LEFT + w * STEP} y={TOP + d * STEP} width={CELL} height={CELL} rx={2} className={`heat-${level(day.count)}${day.count ? ' cursor-pointer' : ''}`} data-day={day.count ? day.date : undefined}>
             <title>{`${day.date}: ${day.count} ${day.count === 1 ? 'solve' : 'solves'}`}</title>
           </rect>
         )),

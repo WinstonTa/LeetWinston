@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { DayPicker } from '@/components/DayPicker';
 import { DifficultyBar } from '@/components/Difficulty';
 import { Heatmap } from '@/components/Heatmap';
 import { ProblemExplorer } from '@/components/ProblemExplorer';
@@ -49,7 +50,9 @@ export default async function Home() {
             <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
               <section aria-labelledby="activity-heading">
                 <h2 id="activity-heading" className="mb-4 font-serif text-2xl font-semibold">Activity</h2>
-                <Heatmap weeks={site.heatmap} />
+                <DayPicker>
+                  <Heatmap weeks={site.heatmap} />
+                </DayPicker>
               </section>
               <section aria-labelledby="topics-heading">
                 <h2 id="topics-heading" className="mb-4 font-serif text-2xl font-semibold">Topics practiced</h2>
