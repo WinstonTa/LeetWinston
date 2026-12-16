@@ -36,3 +36,15 @@ test('a topic and a heatmap day filter the list', async ({ page }) => {
   await expect(page.getByLabel('Solved on')).toHaveValue(day!);
   await expect(page.locator(ledger).first()).toBeVisible();
 });
+
+test('loads a filtered view and a problem without script errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+
+  await page.goto('/?difficulty=Medium&view=all');
+  await expect(page.getByRole('button', { name: 'Medium' })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator(ledger).first().click();
+  await expect(page.getByRole('navigation', { name: 'Problems in this list' })).toBeVisible();
+  expect(errors).toEqual([]);
+});

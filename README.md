@@ -2,7 +2,7 @@
 
 Interactive frontend resume for technical recruiters to view the LeetCode problems that Winston Ta has solved, as well as his thought process and technical methodology.
 
-> **Status:** first UI version. The home page and per-problem pages build from the real submissions repository ([WinstonTa/LeetWinston](https://github.com/WinstonTa/LeetWinston)). See [Roadmap](#roadmap).
+> **Status:** built, not yet deployed. The home page and per-problem pages build from the real submissions repository ([WinstonTa/LeetWinston](https://github.com/WinstonTa/LeetWinston)). See [Roadmap](#roadmap).
 
 ## How it works
 
@@ -33,7 +33,7 @@ pnpm lint
 pnpm build
 ```
 
-Stack: Next.js (App Router), TypeScript, Tailwind CSS, Vitest. Planned: Shiki for build-time syntax highlighting.
+Stack: Next.js (App Router), TypeScript, Tailwind CSS, Shiki, Vitest, Playwright with axe.
 
 Engineering conventions (commit format, tests, branching) are in [GITHUB_BEST_PRACTICES.md](GITHUB_BEST_PRACTICES.md).
 
@@ -46,6 +46,16 @@ Engineering conventions (commit format, tests, branching) are in [GITHUB_BEST_PR
 - [x] Featured/full toggle with search and difficulty, topic, pattern and language filters
 - [x] Problem pages: reasoning beside pre-rendered, highlighted solutions (a page rather than a drawer, so each problem has a shareable link)
 - [x] On-demand revalidation so a new submission shows up without a deploy
+- [x] Shareable filters, share cards, sitemap, and browser checks at phone, tablet and desktop widths
+- [ ] Deploy, then add screenshots here
+
+## Using the site
+
+- Filters live in the address, so any view can be shared: `?difficulty=Hard&topic=Array&view=all`. Also `q`, `pattern`, `lang`, `day` (YYYY-MM-DD) and `reasoning=1`.
+- A topic bar or a day on the heatmap filters the list. Previous and next on a problem page follow the list you came from.
+- Ctrl+K (⌘K) focuses search.
+
+Name, tagline and header links are in [src/lib/site.ts](src/lib/site.ts).
 
 ## Configuration
 
