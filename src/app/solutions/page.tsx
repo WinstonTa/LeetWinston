@@ -16,43 +16,59 @@ export default async function Solutions() {
   const { summary, streaks } = site;
   const { Easy, Medium, Hard } = summary.byDifficulty;
 
-  return (
-    <div className="mx-auto w-full max-w-6xl px-6 pb-24 pt-10">
-      <main className="space-y-16">
-        <h1 className="max-w-[34ch] text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{SITE.tagline}</h1>
-
-        {summary.solved === 0 ? (
-          <p className="text-lg">No problems here yet. The first solve will show up on this page.</p>
-        ) : (
-          <>
-            <section aria-label="Summary" className="max-w-3xl space-y-4">
-              <p className="text-lg">
-                {plural(summary.solved, 'problem')} solved: {Easy} easy, {Medium} medium, {Hard} hard.{' '}
-                {summary.withNotes > 0 && <>I have written out my reasoning for {summary.withNotes}. </>}
-                {streaks.longest > 1 && <>Longest streak: {plural(streaks.longest, 'day')}{streaks.current > 1 ? `, and ${streaks.current} days running now` : ''}.</>}
-              </p>
-              <DifficultyBar counts={summary.byDifficulty} />
-            </section>
-
-            <RecentSolves solves={site.recent} />
-
-            <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
-              <section aria-labelledby="activity-heading">
-                <h2 id="activity-heading" className="mb-4 text-2xl font-semibold">Activity</h2>
-                <DayPicker>
-                  <Heatmap weeks={site.heatmap} />
-                </DayPicker>
-              </section>
-              <section aria-labelledby="topics-heading">
-                <h2 id="topics-heading" className="mb-4 text-2xl font-semibold">Topics practiced</h2>
-                <Topics topics={summary.topics} />
-              </section>
-            </div>
-
-            <ProblemExplorer rows={site.rows} facets={site.facets} hasFeatured={site.rows.some((r) => r.featured)} />
-          </>
-        )}
+  if (summary.solved === 0) {
+    return (
+      <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-10">
+        <h1 className="max-w-[34ch] text-3xl font-semibold leading-tight tracking-tight">{SITE.tagline}</h1>
+        <p className="mt-8 text-lg">No problems here yet. The first solve will show up on this page.</p>
       </main>
-    </div>
+    );
+  }
+
+  const topics = (id: string, className: string) => (
+    <section aria-labelledby={id} className={className}>
+      <h2 id={id} className="mb-3 text-lg font-semibold">Topics practiced</h2>
+      <Topics topics={summary.topics} limit={8} />
+    </section>
+  );
+
+  return (
+    <main className="mx-auto grid w-full max-w-6xl gap-x-14 gap-y-12 px-6 pb-24 pt-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
+      {/* Stays in view while the history scrolls, on screens tall enough to hold all of it. */}
+      <div className="self-start lg:[@media(min-height:52rem)]:sticky lg:[@media(min-height:52rem)]:top-4">
+        <h1 className="max-w-[34ch] text-2xl font-bold leading-snug tracking-tight">{SITE.tagline}</h1>
+        <section aria-label="Summary" className="mt-6">
+          <dl className="mb-2 grid max-w-xs grid-cols-3">
+            {([['easy', Easy, 'text-easy'], ['medium', Medium, 'text-medium'], ['hard', Hard, 'text-hard']] as const).map(([word, n, color]) => (
+              <div key={word} className="flex flex-col-reverse">
+                <dt>{word}</dt>
+                <dd className={`text-4xl font-bold leading-none ${color}`}>{n}</dd>
+              </div>
+            ))}
+          </dl>
+          <DifficultyBar counts={summary.byDifficulty} />
+          <p className="mt-4 text-soft">
+            {plural(summary.solved, 'problem')} solved: {Easy} easy, {Medium} medium, {Hard} hard.{' '}
+            {summary.withNotes > 0 && <>I have written out my reasoning for {summary.withNotes}. </>}
+            {streaks.longest > 1 && <>Longest streak: {plural(streaks.longest, 'day')}{streaks.current > 1 ? `, and ${streaks.current} days running now` : ''}.</>}
+          </p>
+        </section>
+        {topics('topics-heading', 'mt-8 hidden lg:block')}
+      </div>
+
+      <div className="min-w-0 space-y-12">
+        <RecentSolves solves={site.recent} />
+        <section aria-labelledby="activity-heading">
+          <h2 id="activity-heading" className="mb-4 text-2xl font-semibold">Activity</h2>
+          <div className="rounded-md border border-rule bg-panel p-4">
+            <DayPicker>
+              <Heatmap weeks={site.heatmap} />
+            </DayPicker>
+          </div>
+        </section>
+        {topics('topics-heading-narrow', 'lg:hidden')}
+        <ProblemExplorer rows={site.rows} facets={site.facets} hasFeatured={site.rows.some((r) => r.featured)} />
+      </div>
+    </main>
   );
 }

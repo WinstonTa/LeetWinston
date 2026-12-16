@@ -77,6 +77,28 @@ export function recentSolves(rows: ProblemRow[], index: LeetcodeIndex, limit = 3
   });
 }
 
+export interface LatestSolve {
+  frontendId: string;
+  title: string;
+  difficulty: Difficulty;
+  lang: string;
+  runtime?: string;
+  attempts?: number;
+  failedStatuses?: string[];
+  elapsedSec?: number;
+}
+
+/** The most recent accepted submission, as the landing page shows it. Null before the first solve. */
+export function latestSolve(index: LeetcodeIndex): LatestSolve | null {
+  const last = index.activity.reduce<(typeof index.activity)[number] | undefined>((best, a) => (!best || a.at > best.at ? a : best), undefined);
+  const problem = last && Object.hasOwn(index.problems, last.slug) ? index.problems[last.slug] : undefined;
+  if (!last || !problem) return null;
+  const { frontendId, title, difficulty } = problem;
+  const runtime = problem.solutions[last.lang]?.runtime;
+  const { lang, attempts, failedStatuses, elapsedSec } = last;
+  return { frontendId, title, difficulty, lang, runtime, attempts, failedStatuses, elapsedSec };
+}
+
 export interface Filters {
   query: string;
   /** Empty means all. */

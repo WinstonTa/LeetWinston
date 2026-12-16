@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { LeetcodeIndex } from '../src/contract/types';
-import { NO_FILTERS, buildFacets, buildRows, filterRows, recentSolves } from '../src/lib/rows';
+import { NO_FILTERS, buildFacets, buildRows, filterRows, latestSolve, recentSolves } from '../src/lib/rows';
 
 const large = JSON.parse(readFileSync(path.resolve(__dirname, '..', 'fixtures', 'large.index.json'), 'utf8')) as LeetcodeIndex;
 const rows = buildRows(large);
@@ -96,5 +96,19 @@ describe('recentSolves', () => {
   });
   it('keeps only as many as asked', () => {
     expect(recentSolves(buildRows(index), index, 1)).toHaveLength(1);
+  });
+});
+
+describe('latestSolve', () => {
+  it('takes the newest accepted submission with its problem and runtime', () => {
+    const newest = large.activity.reduce((a, b) => (b.at > a.at ? b : a));
+    const latest = latestSolve(large)!;
+    expect(latest.title).toBe(large.problems[newest.slug]!.title);
+    expect(latest.lang).toBe(newest.lang);
+    expect(latest.runtime).toBe(large.problems[newest.slug]!.solutions[newest.lang]?.runtime);
+  });
+
+  it('is null before the first solve', () => {
+    expect(latestSolve({ ...large, activity: [] })).toBeNull();
   });
 });

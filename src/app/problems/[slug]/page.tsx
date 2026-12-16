@@ -51,20 +51,20 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
   return (
     <>
       <header className="mt-8 max-w-3xl">
-        <h1 className="font-serif text-4xl font-semibold leading-tight">
+        <h1 className="text-4xl font-semibold leading-tight">
           {problem.frontendId}. {problem.title}
         </h1>
         <p className="mt-2 text-soft">
           <DifficultyLabel value={problem.difficulty} />, {problem.tags.join(', ')}
         </p>
-        {notes?.takeaway && <p className="mt-8 font-serif text-2xl leading-snug">{notes.takeaway}</p>}
+        {notes?.takeaway && <p className="mt-8 text-2xl leading-snug">{notes.takeaway}</p>}
       </header>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="space-y-12">
           {notes?.thoughtProcess ? (
             <section aria-labelledby="reasoning">
-              <h2 id="reasoning" className="mb-4 font-serif text-2xl font-semibold">How I approached it</h2>
+              <h2 id="reasoning" className="mb-4 text-2xl font-semibold">How I approached it</h2>
               <div className="prose-notes"><Markdown>{notes.thoughtProcess}</Markdown></div>
             </section>
           ) : (
@@ -73,7 +73,7 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
 
           {notes?.approaches && notes.approaches.length > 0 && (
             <section aria-labelledby="approaches">
-              <h2 id="approaches" className="mb-4 font-serif text-2xl font-semibold">Approaches I compared</h2>
+              <h2 id="approaches" className="mb-4 text-2xl font-semibold">Approaches I compared</h2>
               <ol className="space-y-5">
                 {notes.approaches.map((a) => (
                   <li key={a.name}>
@@ -92,7 +92,7 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
           )}
 
           <section aria-labelledby="facts">
-            <h2 id="facts" className="mb-4 font-serif text-2xl font-semibold">At a glance</h2>
+            <h2 id="facts" className="mb-4 text-2xl font-semibold">At a glance</h2>
             <dl className="grid max-w-md grid-cols-[8rem_1fr] gap-x-4 gap-y-2">
               {notes?.pattern && (<><dt className="text-soft">Pattern</dt><dd>{notes.pattern}</dd></>)}
               {notes?.timeComplexity && (<><dt className="text-soft">Time</dt><dd>{notes.timeComplexity}</dd></>)}
@@ -120,9 +120,10 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
             <section aria-labelledby="history">
               <h2 id="history" className="mb-2 text-2xl font-semibold">Solved {history.length} times</h2>
               <p className="mb-4 max-w-[62ch] text-soft">Newest first. The code and notes on this page are from the latest solve in each language.</p>
-              <ol className="max-w-md space-y-3">
+              <ol className="ml-2 max-w-md space-y-4 border-l-[3px] border-pen">
                 {history.map((h) => (
-                  <li key={h.submissionId} className="border-l-2 border-rule pl-3">
+                  <li key={h.submissionId} className="relative pl-5">
+                    <span aria-hidden className="absolute -left-[9px] top-1.5 size-[15px] rounded-full border-4 border-pen bg-paper" />
                     <p className="font-medium">
                       {formatDate(h.date)} in {langLabel(h.lang)}
                     </p>
@@ -135,7 +136,7 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
         </div>
 
         <section aria-labelledby="code" className="min-w-0">
-          <h2 id="code" className="mb-4 font-serif text-2xl font-semibold">Solutions</h2>
+          <h2 id="code" className="mb-4 text-2xl font-semibold">Solutions</h2>
           <div className="space-y-6">
             {solutions.map((s, i) => (
               <details key={s.lang} open={i === 0} className="group">
@@ -154,7 +155,7 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
                 {s.html ? (
                   <CodeBlock html={s.html} />
                 ) : (
-                  <p className="mt-3 rounded-[3px] bg-paper-2 p-4 text-soft">The source file is not available to this site right now.</p>
+                  <p className="mt-3 rounded-md bg-paper-2 p-4 text-soft">The source file is not available to this site right now.</p>
                 )}
               </details>
             ))}

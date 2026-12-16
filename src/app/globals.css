@@ -1,25 +1,22 @@
 @import "tailwindcss";
 
-/* Polar day and polar night. `color-scheme` picks the half of each light-dark() pair; it follows
-   the system until the visitor uses the switch, which sets data-theme on <html>. */
+/* Iceberg: pale water and deep-sea navy, with orange for actions and the branch where the reasoning
+   happens. `color-scheme` picks the half of each light-dark() pair; it follows the system until the
+   visitor uses the switch, which sets data-theme on <html>. */
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#f3f8fa, #07151f);
-  --paper-2: light-dark(#e1eef2, #102736);
+  --paper: light-dark(#eef7fa, #061019);
+  --paper-2: light-dark(#ddedf2, #15303f);
+  --panel: light-dark(#ffffff, #0d2130);
   --ink: light-dark(#082032, #e8f4f7);
-  --ink-soft: light-dark(#40586a, #9db8c6);
-  --rule: light-dark(#bfd6de, #23465a);
-  --pen: light-dark(#00647d, #5cd0e0);
+  --ink-soft: light-dark(#476072, #9ab6c4);
+  --rule: light-dark(#cfe3ea, #1f3d50);
+  --pen: light-dark(#0b5f86, #5cd0e0);
   --signal: light-dark(#b83c07, #ff8a4c);
   --on-signal: light-dark(#ffffff, #1c0a02);
   --easy: light-dark(#0b7355, #4fd1b5);
   --medium: light-dark(#85500a, #e3b341);
   --hard: light-dark(#b42318, #ff8a7a);
-  /* Below the waterline: dark in both schemes, so its text is always light. */
-  --sea: light-dark(#0b4f6c, #0a2c42);
-  --sea-deep: light-dark(#062a41, #030d15);
-  --foam: #eaf7fa;
-  --foam-soft: #b5d8e2;
 }
 
 :root[data-theme='light'] { color-scheme: light; }
@@ -28,22 +25,18 @@
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
+  --color-panel: var(--panel);
   --color-ink: var(--ink);
   --color-soft: var(--ink-soft);
   --color-rule: var(--rule);
   --color-pen: var(--pen);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
   --color-easy: var(--easy);
   --color-medium: var(--medium);
   --color-hard: var(--hard);
-  --color-signal: var(--signal);
-  --color-on-signal: var(--on-signal);
-  --color-sea: var(--sea);
-  --color-sea-deep: var(--sea-deep);
-  --color-foam: var(--foam);
-  --color-foam-soft: var(--foam-soft);
-  --font-sans: var(--font-display);
-  --font-serif: var(--font-newsreader);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plex);
+  --font-mono: var(--font-plex-mono);
 }
 
 html {
@@ -88,20 +81,20 @@ body {
   font-size: 13px;
   line-height: 1.6;
   background: var(--paper-2) !important;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 .code .shiki span { color: light-dark(var(--shiki-light), var(--shiki-dark)); }
 
 /* Rendered markdown for the thought process. */
-.prose-notes { font-family: var(--font-serif), Georgia, serif; font-size: 1.1rem; line-height: 1.7; max-width: 62ch; }
+.prose-notes { font-size: 1.05rem; line-height: 1.7; max-width: 62ch; }
 .prose-notes > * + * { margin-top: 1em; }
 .prose-notes h1, .prose-notes h2, .prose-notes h3 { font-weight: 600; line-height: 1.25; margin-top: 1.6em; }
 .prose-notes ul, .prose-notes ol { padding-left: 1.3em; }
 .prose-notes ul { list-style: disc; }
 .prose-notes ol { list-style: decimal; }
 .prose-notes li + li { margin-top: 0.3em; }
-.prose-notes code { font-family: var(--font-mono), monospace; font-size: 0.85em; background: var(--paper-2); padding: 0.1em 0.35em; border-radius: 3px; }
-.prose-notes pre { background: var(--paper-2); padding: 0.9rem 1rem; overflow-x: auto; border-radius: 3px; }
+.prose-notes code { font-family: var(--font-mono), monospace; font-size: 0.85em; background: var(--paper-2); padding: 0.1em 0.35em; border-radius: 6px; }
+.prose-notes pre { background: var(--paper-2); padding: 0.9rem 1rem; overflow-x: auto; border-radius: 6px; }
 .prose-notes pre code { background: none; padding: 0; }
 .prose-notes blockquote { border-left: 3px solid var(--rule); padding-left: 1em; color: var(--ink-soft); }
 

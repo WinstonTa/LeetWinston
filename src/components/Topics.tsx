@@ -8,7 +8,7 @@ export function Topics({ topics, limit = 10 }: { topics: Count[]; limit?: number
   return (
     <ul className="space-y-1.5">
       {shown.map((t) => (
-        <li key={t.name} className="grid grid-cols-[12rem_1fr_2rem] items-center gap-3">
+        <li key={t.name} className="grid grid-cols-[minmax(0,9.5rem)_1fr_1.5rem] items-center gap-3">
           <Link href={`/solutions?${new URLSearchParams({ topic: t.name, view: 'all' })}#problems`} className="text-ink underline decoration-rule hover:decoration-pen">
             {t.name}
           </Link>

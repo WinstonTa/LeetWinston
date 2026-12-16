@@ -16,9 +16,9 @@ const PAGE = 40;
 const DIFFICULTIES: Difficulty[] = ['Easy', 'Medium', 'Hard'];
 
 const field =
-  'rounded-[3px] border border-rule bg-paper px-2.5 py-1.5 text-ink placeholder:text-soft focus:border-pen';
+  'rounded-md border border-rule bg-panel px-2.5 py-1.5 text-ink placeholder:text-soft focus:border-pen';
 const button = (on: boolean) =>
-  `cursor-pointer rounded-[3px] border px-3 py-1.5 ${on ? 'border-pen bg-pen text-paper' : 'border-rule bg-paper text-ink hover:border-soft'}`;
+  `cursor-pointer rounded-md border px-3 py-1.5 ${on ? 'border-pen bg-pen text-paper' : 'border-rule bg-panel text-ink hover:border-soft'}`;
 
 interface Props {
   rows: ProblemRow[];
@@ -89,7 +89,7 @@ function Ledger({ rows, facets, hasFeatured, filters, onChange }: Props & { filt
   return (
     <section id="problems" aria-labelledby="problems-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="problems-heading" className="font-serif text-2xl font-semibold">
+        <h2 id="problems-heading" className="text-2xl font-semibold">
           Problems
         </h2>
         {hasFeatured && (
@@ -104,33 +104,37 @@ function Ledger({ rows, facets, hasFeatured, filters, onChange }: Props & { filt
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-col gap-3 rounded-md border border-rule bg-panel p-4">
         <label className="sr-only" htmlFor="q">Search problems</label>
-        <input ref={search} id="q" type="search" aria-keyshortcuts="Control+K Meta+K" title="Ctrl+K or ⌘K" className={`${field} w-full sm:w-64`} placeholder="Search by number, title or topic" value={filters.query} onChange={(e) => set({ query: e.target.value })} />
-        <div className="flex gap-1.5" role="group" aria-label="Difficulty">
-          {DIFFICULTIES.map((d) => (
-            <button key={d} type="button" className={button(filters.difficulties.includes(d))} aria-pressed={filters.difficulties.includes(d)} onClick={() => toggleDifficulty(d)}>
-              {d}
-            </button>
-          ))}
-        </div>
+        <input ref={search} id="q" type="search" aria-keyshortcuts="Control+K Meta+K" title="Ctrl+K or ⌘K" className={`${field} w-full`} placeholder="Search by number, title or topic" value={filters.query} onChange={(e) => set({ query: e.target.value })} />
+        <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Difficulty">
+            {DIFFICULTIES.map((d) => (
+              <button key={d} type="button" className={button(filters.difficulties.includes(d))} aria-pressed={filters.difficulties.includes(d)} onClick={() => toggleDifficulty(d)}>
+                {d}
+              </button>
+            ))}
+          </div>
         <button type="button" className={button(filters.reasoningOnly)} aria-pressed={filters.reasoningOnly} onClick={() => set({ reasoningOnly: !filters.reasoningOnly })}>
           With reasoning
         </button>
-        <Select id="topic" label="Topic" all="Any topic" value={filters.tag} options={facets.tags.map((t) => [t, t])} onChange={(tag) => set({ tag })} />
-        {facets.patterns.length > 0 && (
-          <Select id="pattern" label="Pattern" all="Any pattern" value={filters.pattern} options={facets.patterns.map((t) => [t, t])} onChange={(pattern) => set({ pattern })} />
-        )}
-        <Select id="lang" label="Language" all="Any language" value={filters.lang} options={facets.langs.map((l) => [l, langLabel(l)])} onChange={(lang) => set({ lang })} />
-        <label className="flex items-center gap-2 text-soft">
-          Solved on
-          <input type="date" className={field} value={filters.day} onChange={(e) => set({ day: e.target.value })} />
-        </label>
-        {active ? (
-          <button type="button" className="cursor-pointer px-2 text-pen underline underline-offset-4" onClick={() => set({ query: '', difficulties: [], tag: '', pattern: '', lang: '', day: '', reasoningOnly: false })}>
-            Clear filters
-          </button>
-        ) : null}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Select id="topic" label="Topic" all="Any topic" value={filters.tag} options={facets.tags.map((t) => [t, t])} onChange={(tag) => set({ tag })} />
+          {facets.patterns.length > 0 && (
+            <Select id="pattern" label="Pattern" all="Any pattern" value={filters.pattern} options={facets.patterns.map((t) => [t, t])} onChange={(pattern) => set({ pattern })} />
+          )}
+          <Select id="lang" label="Language" all="Any language" value={filters.lang} options={facets.langs.map((l) => [l, langLabel(l)])} onChange={(lang) => set({ lang })} />
+          <label className="flex items-center gap-2 text-soft">
+            Solved on
+            <input type="date" className={field} value={filters.day} onChange={(e) => set({ day: e.target.value })} />
+          </label>
+          {active ? (
+            <button type="button" className="cursor-pointer px-2 text-pen underline underline-offset-4" onClick={() => set({ query: '', difficulties: [], tag: '', pattern: '', lang: '', day: '', reasoningOnly: false })}>
+              Clear filters
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
@@ -147,8 +151,8 @@ function Ledger({ rows, facets, hasFeatured, filters, onChange }: Props & { filt
               <th>Number</th>
               <th>Problem</th>
               <th>Difficulty</th>
-              <th className="hidden md:table-cell">Topics</th>
-              <th className="hidden sm:table-cell">Languages</th>
+              <th className="hidden md:table-cell lg:hidden xl:table-cell">Topics</th>
+              <th className="hidden sm:table-cell lg:hidden xl:table-cell">Languages</th>
               <th className="hidden sm:table-cell">Solved</th>
             </tr>
           </thead>
@@ -168,7 +172,7 @@ function Ledger({ rows, facets, hasFeatured, filters, onChange }: Props & { filt
                 </td>
                 <td className="py-3 pr-4"><DifficultyLabel value={r.difficulty} /></td>
                 <td className="hidden py-3 pr-4 text-soft md:table-cell">{r.tags.slice(0, 3).join(', ')}</td>
-                <td className="hidden py-3 pr-4 text-soft sm:table-cell">{r.langs.map(langLabel).join(', ')}</td>
+                <td className="hidden py-3 pr-4 text-soft sm:table-cell lg:hidden xl:table-cell">{r.langs.map(langLabel).join(', ')}</td>
                 <td className="hidden whitespace-nowrap py-3 text-right text-soft sm:table-cell">{formatDate(r.lastDate)}</td>
               </tr>
             ))}

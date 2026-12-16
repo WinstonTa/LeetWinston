@@ -3,7 +3,7 @@ import type { Problem } from '@/contract/types';
 import { localDate } from '@/contract/dates';
 import { highlight } from './highlight';
 import { configFromEnv, loadIndex, loadSolutionSource, resolveRef } from './load-index';
-import { buildFacets, buildRows, recentSolves } from './rows';
+import { buildFacets, buildRows, latestSolve, recentSolves } from './rows';
 import { buildHeatmap, computeStreaks, summarize } from './stats';
 
 /** Tag on everything read from the repository; POST /api/revalidate expires it. */
@@ -41,6 +41,7 @@ export async function getSite() {
     rows,
     facets: buildFacets(rows),
     recent: recentSolves(rows, index),
+    latest: latestSolve(index),
   };
 }
 
