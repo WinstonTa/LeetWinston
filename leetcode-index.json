@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-16T06:06:43.789Z",
+  "updatedAt": "2026-12-16T06:08:12.185Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -16,18 +16,22 @@
       "solutions": {
         "python3": {
           "path": "problems/0001-two-sum/solution.py",
-          "submittedAt": 1797401194,
-          "submissionId": "2218165545",
+          "submittedAt": 1797401212,
+          "submissionId": "2218165791",
           "runtime": "1 ms",
-          "memory": "20.4 MB",
+          "memory": "20.3 MB",
           "runtimePercentile": 69.0731,
-          "memoryPercentile": 38.433,
-          "percentilesAt": 1797401196
+          "memoryPercentile": 54.6479,
+          "percentilesAt": 1797401214
         }
       },
       "notes": {
-        "thoughtProcess": "Demo correct solution for Two Sum, testing the LeetResume extension note taking feature",
-        "updatedAt": "2026-12-16T06:06:43.789Z"
+        "thoughtProcess": "Demo correct solution 02 for Two Sum, testing the LeetResume extension note taking feature",
+        "pattern": "Math",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Just a demo, arbitrary time and space complexity",
+        "timeComplexity": "O(n)",
+        "updatedAt": "2026-12-16T06:08:12.185Z"
       }
     }
   },
@@ -67,6 +71,15 @@
         "Wrong Answer"
       ],
       "elapsedSec": 143
+    },
+    {
+      "slug": "two-sum",
+      "date": "2026-12-15",
+      "at": 1797401212,
+      "lang": "python3",
+      "submissionId": "2218165791",
+      "attempts": 1,
+      "elapsedSec": 3
     }
   ]
 }
