@@ -3,9 +3,9 @@ import { expect, test } from '@playwright/test';
 const content = (name: string) => `meta[property="${name}"]`;
 
 test('pages carry share cards that resolve to images', async ({ page, request }) => {
-  await page.goto('/');
+  await page.goto('/solutions');
   const first = await page.locator('#problems tbody a').first().getAttribute('href');
-  for (const path of ['/', first!]) {
+  for (const path of ['/', '/solutions', first!]) {
     await page.goto(path);
     const image = await page.locator(content('og:image')).first().getAttribute('content');
     const url = new URL(image!);
@@ -17,6 +17,6 @@ test('pages carry share cards that resolve to images', async ({ page, request })
 
 test('lists every page for crawlers', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  expect(sitemap.match(/<loc>/g)!.length).toBe(151);
+  expect(sitemap.match(/<loc>/g)!.length).toBe(152);
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: ');
 });

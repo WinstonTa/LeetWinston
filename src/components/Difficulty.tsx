@@ -12,7 +12,7 @@ export function DifficultyLabel({ value }: { value: Difficulty }) {
 export function DifficultyBar({ counts }: { counts: Record<Difficulty, number> }) {
   const total = counts.Easy + counts.Medium + counts.Hard || 1;
   return (
-    <div className="flex h-2 w-full overflow-hidden rounded-sm bg-paper-2" aria-hidden>
+    <div className="flex h-2 w-full overflow-hidden rounded-full bg-paper-2" aria-hidden>
       {(['Easy', 'Medium', 'Hard'] as const).map((d) => (
         <span key={d} className={BAR[d]} style={{ width: `${(counts[d] / total) * 100}%` }} />
       ))}

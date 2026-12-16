@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, percentileText, plural } from '../src/lib/format';
+import { formatDate, percentileText, plural, solveSummary } from '../src/lib/format';
 import { langLabel, shikiLang } from '../src/lib/langs';
 
 describe('formatDate', () => {
@@ -33,5 +33,15 @@ describe('plural and languages', () => {
     expect(shikiLang('golang')).toBe('go');
     expect(langLabel('brainfuck')).toBe('brainfuck');
     expect(shikiLang('brainfuck')).toBe('text');
+  });
+});
+
+describe('solveSummary', () => {
+  it('describes a clean solve and one that took retries', () => {
+    expect(solveSummary({ attempts: 1, elapsedSec: 21 })).toBe('Accepted on the first try in 21 seconds');
+    expect(solveSummary({ attempts: 2, failedStatuses: ['Wrong Answer'], elapsedSec: 143 })).toBe('Accepted on attempt 2 after Wrong Answer in 2 minutes');
+  });
+  it('says only what was recorded', () => {
+    expect(solveSummary({})).toBe('Accepted');
   });
 });

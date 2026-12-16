@@ -18,3 +18,13 @@ export function percentileText(p: number): string {
   const suffix = rounded % 100 >= 11 && rounded % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[rounded % 10] ?? 'th';
   return `${rounded}${suffix} percentile`;
 }
+
+/** How one accepted solve went, from whatever was recorded about it. */
+export function solveSummary({ attempts, failedStatuses = [], elapsedSec }: { attempts?: number; failedStatuses?: string[]; elapsedSec?: number }): string {
+  const parts = [
+    attempts ? (attempts === 1 ? 'Accepted on the first try' : `Accepted on attempt ${attempts}`) : 'Accepted',
+    failedStatuses.length ? `after ${failedStatuses.join(', ')}` : '',
+    elapsedSec === undefined ? '' : elapsedSec < 60 ? `in ${plural(elapsedSec, 'second')}` : `in ${plural(Math.round(elapsedSec / 60), 'minute')}`,
+  ];
+  return parts.filter(Boolean).join(' ');
+}

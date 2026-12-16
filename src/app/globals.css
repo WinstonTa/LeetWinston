@@ -1,45 +1,42 @@
 @import "tailwindcss";
 
-/* Cool paper and ink-blue type. Difficulty gets its own three inks; the pen blue is for links and activity. */
+/* Iceberg: pale water and deep-sea navy, with orange for actions and the branch where the reasoning
+   happens. `color-scheme` picks the half of each light-dark() pair; it follows the system until the
+   visitor uses the switch, which sets data-theme on <html>. */
 :root {
-  --paper: #edf0f5;
-  --paper-2: #dfe5ee;
-  --ink: #16213e;
-  --ink-soft: #4a5675;
-  --rule: #c5cee0;
-  --pen: #2b44d4;
-  --easy: #0f766e;
-  --medium: #8a5300;
-  --hard: #b42318;
+  color-scheme: light dark;
+  --paper: light-dark(#eef7fa, #061019);
+  --paper-2: light-dark(#ddedf2, #15303f);
+  --panel: light-dark(#ffffff, #0d2130);
+  --ink: light-dark(#082032, #e8f4f7);
+  --ink-soft: light-dark(#476072, #9ab6c4);
+  --rule: light-dark(#cfe3ea, #1f3d50);
+  --pen: light-dark(#0b5f86, #5cd0e0);
+  --signal: light-dark(#b83c07, #ff8a4c);
+  --on-signal: light-dark(#ffffff, #1c0a02);
+  --easy: light-dark(#0b7355, #4fd1b5);
+  --medium: light-dark(#85500a, #e3b341);
+  --hard: light-dark(#b42318, #ff8a7a);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0e1526;
-    --paper-2: #18223d;
-    --ink: #e6ebf7;
-    --ink-soft: #9aa7c7;
-    --rule: #2a3656;
-    --pen: #8ea2ff;
-    --easy: #4fd1b5;
-    --medium: #e3b341;
-    --hard: #ff8a7a;
-  }
-}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
+  --color-panel: var(--panel);
   --color-ink: var(--ink);
   --color-soft: var(--ink-soft);
   --color-rule: var(--rule);
   --color-pen: var(--pen);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
   --color-easy: var(--easy);
   --color-medium: var(--medium);
   --color-hard: var(--hard);
-  --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-newsreader);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plex);
+  --font-mono: var(--font-plex-mono);
 }
 
 html {
@@ -49,14 +46,17 @@ html {
 
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   font-variant-numeric: tabular-nums;
 }
 
-a {
-  color: var(--pen);
-  text-underline-offset: 3px;
+/* In the base layer so that utility classes on a link win. */
+@layer base {
+  a {
+    color: var(--pen);
+    text-underline-offset: 3px;
+  }
 }
 
 :focus-visible {
@@ -81,26 +81,29 @@ a {
   font-size: 13px;
   line-height: 1.6;
   background: var(--paper-2) !important;
-  border-radius: 3px;
+  border-radius: 6px;
 }
-.code .shiki span { color: var(--shiki-light); }
-@media (prefers-color-scheme: dark) {
-  .code .shiki span { color: var(--shiki-dark); }
-}
+.code .shiki span { color: light-dark(var(--shiki-light), var(--shiki-dark)); }
 
 /* Rendered markdown for the thought process. */
-.prose-notes { font-family: var(--font-serif), Georgia, serif; font-size: 1.1rem; line-height: 1.7; max-width: 62ch; }
+.prose-notes { font-size: 1.05rem; line-height: 1.7; max-width: 62ch; }
 .prose-notes > * + * { margin-top: 1em; }
 .prose-notes h1, .prose-notes h2, .prose-notes h3 { font-weight: 600; line-height: 1.25; margin-top: 1.6em; }
 .prose-notes ul, .prose-notes ol { padding-left: 1.3em; }
 .prose-notes ul { list-style: disc; }
 .prose-notes ol { list-style: decimal; }
 .prose-notes li + li { margin-top: 0.3em; }
-.prose-notes code { font-family: var(--font-mono), monospace; font-size: 0.85em; background: var(--paper-2); padding: 0.1em 0.35em; border-radius: 3px; }
-.prose-notes pre { background: var(--paper-2); padding: 0.9rem 1rem; overflow-x: auto; border-radius: 3px; }
+.prose-notes code { font-family: var(--font-mono), monospace; font-size: 0.85em; background: var(--paper-2); padding: 0.1em 0.35em; border-radius: 6px; }
+.prose-notes pre { background: var(--paper-2); padding: 0.9rem 1rem; overflow-x: auto; border-radius: 6px; }
 .prose-notes pre code { background: none; padding: 0; }
 .prose-notes blockquote { border-left: 3px solid var(--rule); padding-left: 1em; color: var(--ink-soft); }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.theme-knob { left: 2px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .theme-knob { left: 22px; }
+}
+:root[data-theme='dark'] .theme-knob { left: 22px; }

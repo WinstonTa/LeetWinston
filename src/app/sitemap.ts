@@ -7,6 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { rows } = await getSite();
   return [
     { url: `${base}/` },
+    { url: `${base}/solutions` },
     ...rows.map((r) => ({ url: `${base}/problems/${r.slug}`, ...(r.lastDate ? { lastModified: r.lastDate } : {}) })),
   ];
 }
