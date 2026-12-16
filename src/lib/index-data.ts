@@ -1,0 +1,109 @@
+import { cacheLife, cacheTag } from 'next/cache';
+import type { Problem } from '@/contract/types';
+import { localDate } from '@/contract/dates';
+import { highlight } from './highlight';
+import { configFromEnv, loadIndex, loadSolutionSource, resolveRef } from './load-index';
+import { buildFacets, buildRows, pickOpening } from './rows';
+import { buildHeatmap, computeStreaks, summarize } from './stats';
+
+/** Tag on everything read from the repository; POST /api/revalidate expires it. */
+export const INDEX_TAG = 'leetcode-index';
+
+/**
+ * The index and the commit it was read at, fetched once and shared by every page. The token stays
+ * out of the return value, which is what gets cached.
+ */
+async function getSnapshot() {
+  'use cache';
+  cacheLife('hours');
+  cacheTag(INDEX_TAG);
+  const config = configFromEnv(process.env);
+  const ref = await resolveRef(config);
+  const index = await loadIndex({ ...config, branch: ref ?? config.branch });
+  return { index, ref };
+}
+
+/**
+ * Everything the home page shows, derived once and cached for an hour. A bad or unreachable
+ * index throws, so a broken deploy never replaces a working one.
+ */
+export async function getSite() {
+  'use cache';
+  cacheLife('hours');
+  const { index } = await getSnapshot();
+  const today = localDate(Math.floor(Date.now() / 1000), index.timezone);
+  const rows = buildRows(index);
+  return {
+    today,
+    summary: summarize(index),
+    streaks: computeStreaks(index, today),
+    heatmap: buildHeatmap(index, today),
+    rows,
+    facets: buildFacets(rows),
+    opening: pickOpening(rows, index),
+  };
+}
+
+export async function getSlugs(): Promise<string[]> {
+  'use cache';
+  cacheLife('hours');
+  return Object.keys((await getSnapshot()).index.problems);
+}
+
+export interface SolutionView {
+  lang: string;
+  runtime?: string;
+  memory?: string;
+  runtimePercentile?: number;
+  memoryPercentile?: number;
+  /** YYYY-MM-DD the percentiles were measured. */
+  measuredOn?: string;
+  submittedOn: string;
+  /** Highlighted HTML, or null when the source file could not be read. */
+  html: string | null;
+}
+
+export interface Attempt {
+  date: string;
+  lang: string;
+  attempts?: number;
+  failedStatuses: string[];
+  elapsedSec?: number;
+}
+
+/** One problem with its notes, how each solve went, and highlighted source. Null if the slug is unknown. */
+export async function getProblem(slug: string) {
+  'use cache';
+  cacheLife('hours');
+  const { index, ref } = await getSnapshot();
+  const env = configFromEnv(process.env);
+  const config = { ...env, branch: ref ?? env.branch };
+  // The slug comes from the URL, so "constructor" and friends must not reach the prototype.
+  const problem: Problem | undefined = Object.hasOwn(index.problems, slug) ? index.problems[slug] : undefined;
+  if (!problem) return null;
+
+  const solutions: SolutionView[] = await Promise.all(
+    Object.entries(problem.solutions)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(async ([lang, s]) => {
+        const source = await loadSolutionSource(config, s.path);
+        return {
+          lang,
+          ...(s.runtime ? { runtime: s.runtime } : {}),
+          ...(s.memory ? { memory: s.memory } : {}),
+          ...(s.runtimePercentile !== undefined ? { runtimePercentile: s.runtimePercentile } : {}),
+          ...(s.memoryPercentile !== undefined ? { memoryPercentile: s.memoryPercentile } : {}),
+          ...(s.percentilesAt !== undefined ? { measuredOn: localDate(s.percentilesAt, index.timezone) } : {}),
+          submittedOn: localDate(s.submittedAt, index.timezone),
+          html: source === null ? null : await highlight(source, lang),
+        };
+      }),
+  );
+
+  const history: Attempt[] = index.activity
+    .filter((a) => a.slug === slug)
+    .map((a) => ({ date: a.date, lang: a.lang, attempts: a.attempts, failedStatuses: a.failedStatuses ?? [], elapsedSec: a.elapsedSec }))
+    .reverse();
+
+  return { slug, problem, solutions, history };
+}

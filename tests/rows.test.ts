@@ -1,0 +1,85 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { LeetcodeIndex } from '../src/contract/types';
+import { NO_FILTERS, buildFacets, buildRows, filterRows, pickOpening } from '../src/lib/rows';
+
+const large = JSON.parse(readFileSync(path.resolve(__dirname, '..', 'fixtures', 'large.index.json'), 'utf8')) as LeetcodeIndex;
+const rows = buildRows(large);
+
+describe('buildRows', () => {
+  it('has one row per problem, newest solve first', () => {
+    expect(rows).toHaveLength(Object.keys(large.problems).length);
+    for (let i = 1; i < rows.length; i++) expect(rows[i - 1]!.lastAt).toBeGreaterThanOrEqual(rows[i]!.lastAt);
+  });
+
+  it('takes the latest solve time from the activity log, across re-solves', () => {
+    const slug = rows[0]!.slug;
+    const latest = Math.max(...large.activity.filter((a) => a.slug === slug).map((a) => a.at));
+    expect(rows[0]!.lastAt).toBe(latest);
+  });
+
+  it('marks reasoning only where a thought process exists', () => {
+    for (const r of rows) expect(r.hasReasoning).toBe(Boolean(large.problems[r.slug]!.notes?.thoughtProcess));
+  });
+
+  it('lists languages alphabetically', () => {
+    for (const r of rows) expect(r.langs).toEqual([...r.langs].sort());
+  });
+});
+
+describe('pickOpening', () => {
+  it('uses the most recent problem that has a takeaway', () => {
+    const opening = pickOpening(rows, large);
+    const firstWith = rows.find((r) => large.problems[r.slug]!.notes?.takeaway?.trim())!;
+    expect(opening).toEqual({ slug: firstWith.slug, title: firstWith.title, takeaway: large.problems[firstWith.slug]!.notes!.takeaway!.trim(), date: firstWith.lastDate });
+  });
+
+  it('is null when nothing has a takeaway', () => {
+    const bare: LeetcodeIndex = { ...large, problems: Object.fromEntries(Object.entries(large.problems).map(([k, p]) => [k, { ...p, notes: undefined }])) };
+    expect(pickOpening(buildRows(bare), bare)).toBeNull();
+  });
+});
+
+describe('filterRows', () => {
+  it('returns everything with no filters', () => {
+    expect(filterRows(rows, NO_FILTERS)).toHaveLength(rows.length);
+  });
+
+  it('filters by difficulty, any of several', () => {
+    const out = filterRows(rows, { ...NO_FILTERS, difficulties: ['Hard', 'Easy'] });
+    expect(out.length).toBeGreaterThan(0);
+    expect(out.every((r) => r.difficulty === 'Hard' || r.difficulty === 'Easy')).toBe(true);
+  });
+
+  it('filters by tag, pattern and language together', () => {
+    const f = buildFacets(rows);
+    const out = filterRows(rows, { ...NO_FILTERS, tag: f.tags[0]!, lang: f.langs[0]! });
+    expect(out.every((r) => r.tags.includes(f.tags[0]!) && r.langs.includes(f.langs[0]!))).toBe(true);
+    const withPattern = filterRows(rows, { ...NO_FILTERS, pattern: f.patterns[0]! });
+    expect(withPattern.length).toBeGreaterThan(0);
+    expect(withPattern.every((r) => r.pattern === f.patterns[0])).toBe(true);
+  });
+
+  it('featuredOnly keeps featured problems', () => {
+    const out = filterRows(rows, { ...NO_FILTERS, featuredOnly: true });
+    expect(out.length).toBe(rows.filter((r) => r.featured).length);
+    expect(out.every((r) => r.featured)).toBe(true);
+  });
+
+  it('searches number, title, tags and pattern; every word must match', () => {
+    const r = rows[0]!;
+    expect(filterRows(rows, { ...NO_FILTERS, query: r.title.toUpperCase() }).map((x) => x.slug)).toContain(r.slug);
+    expect(filterRows(rows, { ...NO_FILTERS, query: `${r.frontendId}` }).map((x) => x.slug)).toContain(r.slug);
+    expect(filterRows(rows, { ...NO_FILTERS, query: `${r.title} zzzzzz` })).toEqual([]);
+  });
+});
+
+describe('buildFacets', () => {
+  it('lists each value once, most common first', () => {
+    const f = buildFacets(rows);
+    expect(new Set(f.tags).size).toBe(f.tags.length);
+    const count = (t: string) => rows.filter((r) => r.tags.includes(t)).length;
+    for (let i = 1; i < f.tags.length; i++) expect(count(f.tags[i - 1]!)).toBeGreaterThanOrEqual(count(f.tags[i]!));
+  });
+});

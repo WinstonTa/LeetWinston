@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Cool paper and ink-blue type. Difficulty gets its own three inks; the pen blue is for links and activity. */
+:root {
+  --paper: #edf0f5;
+  --paper-2: #dfe5ee;
+  --ink: #16213e;
+  --ink-soft: #4a5675;
+  --rule: #c5cee0;
+  --pen: #2b44d4;
+  --easy: #0f766e;
+  --medium: #8a5300;
+  --hard: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1526;
+    --paper-2: #18223d;
+    --ink: #e6ebf7;
+    --ink-soft: #9aa7c7;
+    --rule: #2a3656;
+    --pen: #8ea2ff;
+    --easy: #4fd1b5;
+    --medium: #e3b341;
+    --hard: #ff8a7a;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-pen: var(--pen);
+  --color-easy: var(--easy);
+  --color-medium: var(--medium);
+  --color-hard: var(--hard);
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-newsreader);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: var(--pen);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Heatmap: five steps from the empty paper tone up to full pen blue. */
+.heat-0 { fill: var(--paper-2); }
+.heat-1 { fill: color-mix(in srgb, var(--pen) 28%, var(--paper-2)); }
+.heat-2 { fill: color-mix(in srgb, var(--pen) 52%, var(--paper-2)); }
+.heat-3 { fill: color-mix(in srgb, var(--pen) 76%, var(--paper-2)); }
+.heat-4 { fill: var(--pen); }
+
+/* Shiki emits both themes as CSS variables; pick one by the visitor's color scheme. */
+.code pre.shiki {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--paper-2) !important;
+  border-radius: 3px;
+}
+.code .shiki span { color: var(--shiki-light); }
+@media (prefers-color-scheme: dark) {
+  .code .shiki span { color: var(--shiki-dark); }
+}
+
+/* Rendered markdown for the thought process. */
+.prose-notes { font-family: var(--font-serif), Georgia, serif; font-size: 1.1rem; line-height: 1.7; max-width: 62ch; }
+.prose-notes > * + * { margin-top: 1em; }
+.prose-notes h1, .prose-notes h2, .prose-notes h3 { font-weight: 600; line-height: 1.25; margin-top: 1.6em; }
+.prose-notes ul, .prose-notes ol { padding-left: 1.3em; }
+.prose-notes ul { list-style: disc; }
+.prose-notes ol { list-style: decimal; }
+.prose-notes li + li { margin-top: 0.3em; }
+.prose-notes code { font-family: var(--font-mono), monospace; font-size: 0.85em; background: var(--paper-2); padding: 0.1em 0.35em; border-radius: 3px; }
+.prose-notes pre { background: var(--paper-2); padding: 0.9rem 1rem; overflow-x: auto; border-radius: 3px; }
+.prose-notes pre code { background: none; padding: 0; }
+.prose-notes blockquote { border-left: 3px solid var(--rule); padding-left: 1em; color: var(--ink-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
