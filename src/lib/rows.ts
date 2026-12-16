@@ -14,6 +14,8 @@ export interface ProblemRow {
   /** True when a thought process has been written, so the row can promise something to read. */
   hasReasoning: boolean;
   langs: string[];
+  /** Every calendar date with an accepted solve, in the index timezone. */
+  dates: string[];
   /** Unix seconds of the latest solve. */
   lastAt: number;
   /** Calendar date of the latest solve, in the index timezone. */
@@ -29,9 +31,11 @@ const numericFirst = (a: string, b: string) => {
 /** Rows for every problem, most recently solved first. */
 export function buildRows(index: LeetcodeIndex): ProblemRow[] {
   const last = new Map<string, { at: number; date: string }>();
+  const dates = new Map<string, Set<string>>();
   for (const a of index.activity) {
     const seen = last.get(a.slug);
     if (!seen || a.at > seen.at) last.set(a.slug, { at: a.at, date: a.date });
+    dates.set(a.slug, (dates.get(a.slug) ?? new Set()).add(a.date));
   }
   return Object.entries(index.problems)
     .map(([slug, p]): ProblemRow => {
@@ -48,6 +52,7 @@ export function buildRows(index: LeetcodeIndex): ProblemRow[] {
         ...(p.notes?.spaceComplexity ? { spaceComplexity: p.notes.spaceComplexity } : {}),
         hasReasoning: Boolean(p.notes?.thoughtProcess),
         langs: Object.keys(p.solutions).sort(),
+        dates: [...(dates.get(slug) ?? [])],
         lastAt: seen?.at ?? 0,
         lastDate: seen?.date ?? '',
       };
@@ -79,9 +84,12 @@ export interface Filters {
   pattern: string;
   lang: string;
   featuredOnly: boolean;
+  /** YYYY-MM-DD, or empty. */
+  day: string;
+  reasoningOnly: boolean;
 }
 
-export const NO_FILTERS: Filters = { query: '', difficulties: [], tag: '', pattern: '', lang: '', featuredOnly: false };
+export const NO_FILTERS: Filters = { query: '', difficulties: [], tag: '', pattern: '', lang: '', featuredOnly: false, day: '', reasoningOnly: false };
 
 /** Rows matching every active filter. Search matches the number, title, tags and pattern. */
 export function filterRows(rows: ProblemRow[], f: Filters): ProblemRow[] {
@@ -92,6 +100,8 @@ export function filterRows(rows: ProblemRow[], f: Filters): ProblemRow[] {
     if (f.tag && !r.tags.includes(f.tag)) return false;
     if (f.pattern && r.pattern !== f.pattern) return false;
     if (f.lang && !r.langs.includes(f.lang)) return false;
+    if (f.day && !r.dates.includes(f.day)) return false;
+    if (f.reasoningOnly && !r.hasReasoning) return false;
     if (words.length) {
       const hay = `${r.frontendId} ${r.title} ${r.tags.join(' ')} ${r.pattern ?? ''}`.toLowerCase();
       if (!words.every((w) => hay.includes(w))) return false;
