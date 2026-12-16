@@ -2,7 +2,7 @@
 
 Interactive frontend resume for technical recruiters to view the LeetCode problems that Winston Ta has solved, as well as his thought process and technical methodology.
 
-> **Status:** built, not yet deployed. The home page and per-problem pages build from the real submissions repository ([WinstonTa/LeetWinston](https://github.com/WinstonTa/LeetWinston)). See [Roadmap](#roadmap).
+> **Status:** deployed at [leetwinston.vercel.app](https://leetwinston.vercel.app). The about, solutions and per-problem pages build from the real submissions repository ([WinstonTa/LeetWinston](https://github.com/WinstonTa/LeetWinston)). See [Roadmap](#roadmap).
 
 ## How it works
 
