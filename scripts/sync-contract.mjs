@@ -18,6 +18,13 @@ for (const file of ['types.ts', 'dates.ts', 'paths.ts', 'validate.ts']) {
   text = text.replace("'../../schema/leetcode-index.schema.json'", "'./leetcode-index.schema.json'");
   writeFileSync(path.join(outDir, file), BANNER + text);
 }
+// The extension validates with a precompiled (eval-free) validator; vendor it alongside validate.ts.
+for (const file of ['schema-validator.generated.js', 'schema-validator.generated.d.ts']) {
+  cpSync(path.join(source, 'core', 'contract', file), path.join(outDir, file));
+}
 cpSync(path.join(source, 'schema', 'leetcode-index.schema.json'), path.join(outDir, 'leetcode-index.schema.json'));
-cpSync(path.join(source, 'fixtures'), path.join(repoRoot, 'fixtures'), { recursive: true });
+// Only the index fixtures: the recorded LeetCode payloads are the extension's concern.
+for (const name of ['minimal.index.json', 'large.index.json', 'invalid']) {
+  cpSync(path.join(source, 'fixtures', name), path.join(repoRoot, 'fixtures', name), { recursive: true });
+}
 console.log(`Contract vendored from ${source}`);
