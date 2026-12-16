@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-16T06:08:12.185Z",
+  "updatedAt": "2026-12-16T06:19:49.894Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -26,12 +26,12 @@
         }
       },
       "notes": {
-        "thoughtProcess": "Demo correct solution 02 for Two Sum, testing the LeetResume extension note taking feature",
         "pattern": "Math",
         "spaceComplexity": "O(n)",
         "takeaway": "Just a demo, arbitrary time and space complexity",
+        "thoughtProcess": "Demo correct solution 02 for Two Sum, testing the LeetResume extension note taking feature",
         "timeComplexity": "O(n)",
-        "updatedAt": "2026-12-16T06:08:12.185Z"
+        "updatedAt": "2026-12-16T06:19:49.894Z"
       }
     }
   },
