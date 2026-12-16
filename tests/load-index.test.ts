@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { IndexLoadError, configFromEnv, loadIndex, parseIndex, type LoadDeps } from '../src/lib/load-index';
+import { IndexLoadError, configFromEnv, loadIndex, loadSolutionSource, parseIndex, type LoadDeps } from '../src/lib/load-index';
 
 const read = (name: string) => readFileSync(path.resolve(__dirname, '..', 'fixtures', name), 'utf8');
 const good = read('minimal.index.json');
@@ -80,5 +80,26 @@ describe('loadIndex', () => {
   it('uses the fixture only when allowed and no repository is set', async () => {
     expect((await loadIndex({ allowFixture: true }, deps(() => new Response('')))).version).toBe(1);
     await expect(loadIndex({ allowFixture: false }, deps(() => new Response('')))).rejects.toThrow(/LEETCODE_INDEX_REPO is not set/);
+  });
+});
+
+describe('loadSolutionSource', () => {
+  const cfg = { repo: 'me/leetcode', allowFixture: false };
+  it('fetches a solution file as raw text', async () => {
+    const d = deps(() => new Response('print(1)'));
+    expect(await loadSolutionSource(cfg, 'problems/0001-two-sum/solution.py', d)).toBe('print(1)');
+    expect(d.fetch.mock.calls[0]![0]).toBe('https://api.github.com/repos/me/leetcode/contents/problems/0001-two-sum/solution.py');
+  });
+  it('returns null for a missing file, a failed request, or fixture mode', async () => {
+    expect(await loadSolutionSource(cfg, 'problems/a/b.py', deps(() => new Response('', { status: 404 })))).toBeNull();
+    expect(await loadSolutionSource(cfg, 'problems/a/b.py', { fetch: async () => Promise.reject(new Error('x')), readFixture: async () => '' })).toBeNull();
+    expect(await loadSolutionSource({ allowFixture: true }, 'problems/a/b.py', deps(() => new Response('x')))).toBeNull();
+  });
+  it('refuses paths outside problems/<dir>/<file>', async () => {
+    const d = deps(() => new Response('secret'));
+    for (const bad of ['../../etc/passwd', 'README.md', 'problems/../x/y', 'problems/a/b/c.py', '/problems/a/b.py']) {
+      expect(await loadSolutionSource(cfg, bad, d)).toBeNull();
+    }
+    expect(d.fetch).not.toHaveBeenCalled();
   });
 });

@@ -88,3 +88,24 @@ export async function loadIndex(config: SourceConfig, deps: LoadDeps = defaultDe
   if (!res.ok) throw new IndexLoadError(`GitHub returned ${res.status} for ${config.repo}.`);
   return parseIndex(await res.text(), `${config.repo}/${INDEX_PATH}`);
 }
+
+/** Raw text of a solution file in the repository, or null if it is not there (or in fixture mode). */
+export async function loadSolutionSource(config: SourceConfig, filePath: string, deps: LoadDeps = defaultDeps): Promise<string | null> {
+  if (!config.repo || !REPO_RE.test(config.repo)) return null;
+  // Paths come from the validated index (problems/<dir>/<file>); refuse anything that could escape.
+  if (!/^problems\/[^/]+\/[^/]+$/.test(filePath) || filePath.includes('..')) return null;
+  const ref = config.branch ? `?ref=${encodeURIComponent(config.branch)}` : '';
+  const url = `https://api.github.com/repos/${config.repo}/contents/${filePath.split('/').map(encodeURIComponent).join('/')}${ref}`;
+  try {
+    const res = await deps.fetch(url, {
+      headers: {
+        Accept: 'application/vnd.github.raw+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        ...(config.token ? { Authorization: `Bearer ${config.token}` } : {}),
+      },
+    });
+    return res.ok ? await res.text() : null;
+  } catch {
+    return null;
+  }
+}
