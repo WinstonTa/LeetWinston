@@ -28,7 +28,8 @@ export function configFromEnv(env: Record<string, string | undefined>): SourceCo
     repo: env.LEETCODE_INDEX_REPO?.trim() || undefined,
     branch: env.LEETCODE_INDEX_BRANCH?.trim() || undefined,
     token: env.GITHUB_TOKEN?.trim() || undefined,
-    allowFixture: env.NODE_ENV !== 'production',
+    // Development, or an explicit opt-in (CI previews). Never the default in production.
+    allowFixture: env.NODE_ENV !== 'production' || env.LEETWINSTON_ALLOW_FIXTURE === '1',
   };
 }
 

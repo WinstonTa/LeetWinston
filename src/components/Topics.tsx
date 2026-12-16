@@ -1,0 +1,20 @@
+import type { Count } from '@/lib/stats';
+
+/** The most-practiced topics as plain ranked bars; the numbers are printed, so color carries nothing. */
+export function Topics({ topics, limit = 10 }: { topics: Count[]; limit?: number }) {
+  const shown = topics.slice(0, limit);
+  const max = Math.max(1, ...shown.map((t) => t.count));
+  return (
+    <ul className="space-y-1.5">
+      {shown.map((t) => (
+        <li key={t.name} className="grid grid-cols-[12rem_1fr_2rem] items-center gap-3">
+          <span>{t.name}</span>
+          <span className="h-2 rounded-sm bg-paper-2" aria-hidden>
+            <span className="block h-full rounded-sm bg-pen" style={{ width: `${(t.count / max) * 100}%` }} />
+          </span>
+          <span className="text-right text-soft">{t.count}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}

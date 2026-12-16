@@ -32,8 +32,12 @@ describe('configFromEnv', () => {
       allowFixture: true,
     });
   });
-  it('never allows the fixture in production', () => {
+  it('never allows the fixture in production by default', () => {
     expect(configFromEnv({ NODE_ENV: 'production' }).allowFixture).toBe(false);
+  });
+  it('allows the fixture in production only with the explicit opt-in', () => {
+    expect(configFromEnv({ NODE_ENV: 'production', LEETWINSTON_ALLOW_FIXTURE: '1' }).allowFixture).toBe(true);
+    expect(configFromEnv({ NODE_ENV: 'production', LEETWINSTON_ALLOW_FIXTURE: 'true' }).allowFixture).toBe(false);
   });
 });
 
