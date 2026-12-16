@@ -8,8 +8,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)
 
 [![Live site](https://img.shields.io/badge/Live%20site-Open-4285F4?style=for-the-badge)](https://leetwinston.vercel.app)
+[![Get the extension](https://img.shields.io/badge/Get%20the%20extension-LeetResume-2EA44F?style=for-the-badge)](https://github.com/WinstonTa/LeetResume#install)
 
-[Features](#features) · [Progress](#leetcode-progress) · [Run it locally](#run-it-locally) · [How it works](#how-it-works) · [Deployment](docs/DEPLOYMENT.md)
+[Features](#features) · [Progress](#leetcode-progress) · [Run it locally](#run-it-locally) · [The extension](#the-extension-behind-it) · [How it works](#how-it-works) · [Deployment](docs/DEPLOYMENT.md)
 
 </div>
 
@@ -40,6 +41,10 @@ LeetWinston is a portfolio site for technical recruiters. Every accepted LeetCod
 | 13 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/) | Easy | Hash Table, Math, String | [python3](problems/0013-roman-to-integer/solution.py) | 3 | 2026-12-16 |
 | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | Array, Hash Table | [python3](problems/0001-two-sum/solution.py) | 4 | 2026-12-15 |
 <!-- LEETRESUME:END -->
+
+## The extension behind it
+
+[LeetResume](https://github.com/WinstonTa/LeetResume) is the Chrome extension that captures each accepted solution and commits it with your notes to a repository you own. It is public and MIT licensed, so you can use it for your own solutions. It is not on the Chrome Web Store yet: [build it from source](https://github.com/WinstonTa/LeetResume#install).
 
 ## Run it locally
 
@@ -95,8 +100,6 @@ leetcode-index.json   every problem, solve and note, written by LeetResume
 src/                  the site
 tests/, e2e/          unit and browser tests
 ```
-
-<!-- USER: Add a "Why I built this" section in your own words: what you want a recruiter to take from this site. -->
 
 ## Roadmap
 
