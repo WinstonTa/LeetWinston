@@ -1,4 +1,5 @@
 import type { ActivityEntry, Difficulty, LeetcodeIndex } from '@/contract/types';
+import { attemptsToSolve, unsolvedProblems } from './attempts';
 
 /** One line of the problem ledger: everything the list shows, nothing it does not. */
 export interface ProblemRow {
@@ -16,11 +17,15 @@ export interface ProblemRow {
   langs: string[];
   /** Every calendar date with an accepted solve, in the index timezone. */
   dates: string[];
+  /** False for a problem with saved misses and no accept yet. */
+  solved: boolean;
+  /** Submissions up to the first accept, or misses so far when unsolved. Absent if unknown. */
+  tries?: number;
   /** Accepted submissions of this problem, in any language. */
   solveCount: number;
-  /** Unix seconds of the latest solve. */
+  /** Unix seconds of the latest solve, or of the latest miss when unsolved. */
   lastAt: number;
-  /** Calendar date of the latest solve, in the index timezone. */
+  /** Calendar date of the same, in the index timezone. */
   lastDate: string;
 }
 
@@ -30,7 +35,7 @@ const numericFirst = (a: string, b: string) => {
   return na ? -1 : nb ? 1 : a.localeCompare(b);
 };
 
-/** Rows for every problem, most recently solved first. */
+/** Rows for every problem, solved or still being worked on, most recent first. */
 export function buildRows(index: LeetcodeIndex): ProblemRow[] {
   const last = new Map<string, { at: number; date: string }>();
   const dates = new Map<string, Set<string>>();
@@ -41,9 +46,10 @@ export function buildRows(index: LeetcodeIndex): ProblemRow[] {
     dates.set(a.slug, (dates.get(a.slug) ?? new Set()).add(a.date));
     counts.set(a.slug, (counts.get(a.slug) ?? 0) + 1);
   }
-  return Object.entries(index.problems)
+  const solved = Object.entries(index.problems)
     .map(([slug, p]): ProblemRow => {
       const seen = last.get(slug);
+      const tries = attemptsToSolve(index, slug);
       return {
         slug,
         frontendId: p.frontendId,
@@ -57,12 +63,34 @@ export function buildRows(index: LeetcodeIndex): ProblemRow[] {
         hasReasoning: Boolean(p.notes?.thoughtProcess),
         langs: Object.keys(p.solutions).sort(),
         dates: [...(dates.get(slug) ?? [])],
+        solved: true,
+        ...(tries === undefined ? {} : { tries }),
         solveCount: counts.get(slug) ?? 0,
         lastAt: seen?.at ?? 0,
         lastDate: seen?.date ?? '',
       };
-    })
-    .sort((a, b) => b.lastAt - a.lastAt || numericFirst(a.frontendId, b.frontendId));
+    });
+  const unsolved = unsolvedProblems(index).map((p): ProblemRow => {
+    const misses = (index.failedAttempts ?? []).filter((a) => a.slug === p.slug);
+    return {
+      slug: p.slug,
+      frontendId: p.frontendId,
+      title: p.title,
+      difficulty: p.difficulty,
+      tags: p.tags,
+      featured: false,
+      hasReasoning: misses.some((a) => a.notes?.thoughtProcess),
+      langs: [...new Set(misses.map((a) => a.lang))].sort(),
+      // "Solved on" filters by these, and there is no solve.
+      dates: [],
+      solved: false,
+      tries: p.attemptCount,
+      solveCount: 0,
+      lastAt: Math.max(...misses.map((a) => a.at)),
+      lastDate: p.lastDate,
+    };
+  });
+  return [...solved, ...unsolved].sort((a, b) => b.lastAt - a.lastAt || numericFirst(a.frontendId, b.frontendId));
 }
 
 export interface RecentSolve extends Pick<ProblemRow, 'slug' | 'title' | 'difficulty' | 'lastDate' | 'solveCount'> {
@@ -71,7 +99,7 @@ export interface RecentSolve extends Pick<ProblemRow, 'slug' | 'title' | 'diffic
 
 /** The last problems worked on. A problem solved again moves to the front; it is listed once. */
 export function recentSolves(rows: ProblemRow[], index: LeetcodeIndex, limit = 3): RecentSolve[] {
-  return rows.slice(0, limit).map(({ slug, title, difficulty, lastDate, solveCount }) => {
+  return rows.filter((r) => r.solved).slice(0, limit).map(({ slug, title, difficulty, lastDate, solveCount }) => {
     const takeaway = index.problems[slug]?.notes?.takeaway?.trim();
     return { slug, title, difficulty, lastDate, solveCount, ...(takeaway ? { takeaway } : {}) };
   });

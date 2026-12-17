@@ -16,6 +16,7 @@ const row = (title: string, patch: Partial<ProblemRow> = {}): ProblemRow => ({
   hasReasoning: false,
   langs: ['python3'],
   dates: ['2026-12-01'],
+  solved: true,
   solveCount: 1,
   lastAt: 0,
   lastDate: '2026-12-01',
