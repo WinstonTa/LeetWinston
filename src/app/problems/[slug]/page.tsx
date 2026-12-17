@@ -6,8 +6,9 @@ import Markdown from 'react-markdown';
 import { CodeBlock } from '@/components/CodeBlock';
 import { DifficultyLabel } from '@/components/Difficulty';
 import { LedgerNav } from '@/components/LedgerNav';
+import { testsText } from '@/lib/attempts';
 import { formatDate, percentileText, solveSummary } from '@/lib/format';
-import { getProblem, getSite, getSlugs, type Attempt } from '@/lib/index-data';
+import { getProblem, getSite, getSlugs, type Attempt, type TimelineEntry } from '@/lib/index-data';
 import { langLabel } from '@/lib/langs';
 import { staticParams } from '@/lib/static-params';
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<'/problems/[slug]'>
   const { problem } = data;
   return {
     title: `${problem.frontendId}. ${problem.title}`,
-    description: problem.notes?.takeaway ?? `Solutions and reasoning for ${problem.title}.`,
+    description: data.solved ? (problem.notes?.takeaway ?? `Solutions and reasoning for ${problem.title}.`) : `Attempts at ${problem.title}, not yet accepted.`,
     alternates: { canonical: `/problems/${slug}` },
   };
 }
@@ -45,7 +46,7 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
   const data = await getProblem((await params).slug);
   if (!data) notFound();
   const ledger = (await getSite()).rows.map((r) => ({ slug: r.slug, title: r.title }));
-  const { problem, solutions, history } = data;
+  const { problem, solutions, history, timeline, solved } = data;
   const notes = problem.notes;
 
   return (
@@ -60,6 +61,9 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
         {notes?.takeaway && <p className="mt-8 text-2xl leading-snug">{notes.takeaway}</p>}
       </header>
 
+      {!solved && <p className="mt-8 text-lg">Not accepted yet. Every attempt so far is below.</p>}
+
+      {solved && (
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="space-y-12">
           {notes?.thoughtProcess ? (
@@ -144,8 +148,9 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
           </div>
         </section>
       </div>
+      )}
 
-      {history.length > 1 && <History history={history} />}
+      {timeline.length > 0 ? <Timeline entries={timeline} /> : history.length > 1 && <History history={history} />}
 
       <LedgerNav slug={data.slug} problems={ledger} />
     </>
@@ -153,6 +158,60 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
 }
 
 const complexity = (time?: string, space?: string) => [time && `time ${time}`, space && `space ${space}`].filter(Boolean).join(', ');
+
+/** The notes and code kept from one submission. */
+function Kept({ notes, html, codeLabel }: { notes?: Attempt['notes']; html?: string | null; codeLabel: string }) {
+  return (
+    <>
+      {notes && (
+        <div className="mt-2 max-w-[62ch]">
+          {notes.takeaway && <p>{notes.takeaway}</p>}
+          {(notes.pattern || notes.timeComplexity || notes.spaceComplexity) && (
+            <p className="text-soft">{[notes.pattern, complexity(notes.timeComplexity, notes.spaceComplexity)].filter(Boolean).join(', ')}</p>
+          )}
+          {notes.thoughtProcess && (
+            <details className="mt-2">
+              <summary className="cursor-pointer py-1 text-pen">How I approached it that time</summary>
+              <div className="prose-notes mt-2"><Markdown>{notes.thoughtProcess}</Markdown></div>
+            </details>
+          )}
+        </div>
+      )}
+      {html !== undefined && (
+        <details className="mt-1">
+          <summary className="cursor-pointer py-1 text-pen">{codeLabel}</summary>
+          {html ? (
+            <div className="mt-2"><CodeBlock html={html} /></div>
+          ) : (
+            <p className="mt-2 rounded-md bg-paper-2 p-4 text-soft">The source file is not available to this site right now.</p>
+          )}
+        </details>
+      )}
+    </>
+  );
+}
+
+/** Misses and accepts in the order they happened. */
+function Timeline({ entries }: { entries: TimelineEntry[] }) {
+  return (
+    <section aria-labelledby="timeline" className="mt-16">
+      <h2 id="timeline" className="mb-2 text-2xl font-semibold">Every attempt</h2>
+      <p className="mb-6 max-w-[62ch] text-soft">Oldest first. The numbering starts again after each accepted solve.</p>
+      <ol className="ml-2 space-y-8 border-l-[3px] border-pen">
+        {entries.map((e) => (
+          <li key={e.submissionId} className="relative min-w-0 pl-6">
+            <span aria-hidden className={`absolute -left-[9px] top-1.5 size-[15px] rounded-full border-4 bg-paper ${e.accepted ? 'border-pen' : 'border-signal'}`} />
+            <h3 className="font-semibold">Attempt {e.number}: {e.status}</h3>
+            <p className="text-soft">
+              {[`${formatDate(e.date)} in ${langLabel(e.lang)}`, testsText(e), e.runtime, e.memory].filter(Boolean).join(', ')}
+            </p>
+            <Kept notes={e.notes} html={e.html} codeLabel="Code from this attempt" />
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
 
 /** Each accepted solve with its own write-up and code, so progress across re-solves can be read. */
 function History({ history }: { history: Attempt[] }) {
@@ -168,30 +227,7 @@ function History({ history }: { history: Attempt[] }) {
               {formatDate(h.date)} in {langLabel(h.lang)}
             </h3>
             <p className="text-soft">{[solveSummary(h), h.runtime, h.memory].filter(Boolean).join(', ')}</p>
-            {h.notes && (
-              <div className="mt-2 max-w-[62ch]">
-                {h.notes.takeaway && <p>{h.notes.takeaway}</p>}
-                {(h.notes.pattern || h.notes.timeComplexity || h.notes.spaceComplexity) && (
-                  <p className="text-soft">{[h.notes.pattern, complexity(h.notes.timeComplexity, h.notes.spaceComplexity)].filter(Boolean).join(', ')}</p>
-                )}
-                {h.notes.thoughtProcess && (
-                  <details className="mt-2">
-                    <summary className="cursor-pointer py-1 text-pen">How I approached it that time</summary>
-                    <div className="prose-notes mt-2"><Markdown>{h.notes.thoughtProcess}</Markdown></div>
-                  </details>
-                )}
-              </div>
-            )}
-            {h.html !== undefined && (
-              <details className="mt-1">
-                <summary className="cursor-pointer py-1 text-pen">Code from this solve</summary>
-                {h.html ? (
-                  <div className="mt-2"><CodeBlock html={h.html} /></div>
-                ) : (
-                  <p className="mt-2 rounded-md bg-paper-2 p-4 text-soft">The source file is not available to this site right now.</p>
-                )}
-              </details>
-            )}
+            <Kept notes={h.notes} html={h.html} codeLabel="Code from this solve" />
           </li>
         ))}
       </ol>
