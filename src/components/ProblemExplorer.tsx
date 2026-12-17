@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Difficulty } from '@/contract/types';
-import { formatDate } from '@/lib/format';
+import { formatDate, plural } from '@/lib/format';
 import { langLabel } from '@/lib/langs';
 import { saveTrail } from '@/lib/ledger-nav';
 import { filterRows, type Facets, type Filters, type ProblemRow } from '@/lib/rows';
@@ -17,6 +17,9 @@ const DIFFICULTIES: Difficulty[] = ['Easy', 'Medium', 'Hard'];
 
 const field =
   'rounded-md border border-rule bg-panel px-2.5 py-1.5 text-ink placeholder:text-soft focus:border-pen';
+const attemptsText = (r: ProblemRow) =>
+  r.solved ? (r.tries === undefined ? '' : plural(r.tries, 'attempt')) : `Still working on it\n${plural(r.tries ?? 0, 'attempt')} so far`;
+
 const button = (on: boolean) =>
   `cursor-pointer rounded-md border px-3 py-1.5 ${on ? 'border-pen bg-pen text-paper' : 'border-rule bg-panel text-ink hover:border-soft'}`;
 
@@ -153,7 +156,8 @@ function Ledger({ rows, facets, hasFeatured, filters, onChange }: Props & { filt
               <th>Difficulty</th>
               <th className="hidden md:table-cell lg:hidden xl:table-cell">Topics</th>
               <th className="hidden sm:table-cell lg:hidden xl:table-cell">Languages</th>
-              <th className="hidden sm:table-cell">Solved</th>
+              <th className="hidden sm:table-cell">Attempts</th>
+              <th className="hidden sm:table-cell">Last solved or tried</th>
             </tr>
           </thead>
           <tbody>
@@ -169,10 +173,12 @@ function Ledger({ rows, facets, hasFeatured, filters, onChange }: Props & { filt
                       {[r.pattern, r.timeComplexity && `time ${r.timeComplexity}`, r.hasReasoning && 'reasoning written', r.solveCount > 1 && `solved ${r.solveCount} times`].filter(Boolean).join(', ')}
                     </span>
                   )}
+                  {attemptsText(r) && <span className="mt-0.5 block whitespace-pre-line text-soft sm:hidden">{attemptsText(r)}</span>}
                 </td>
                 <td className="py-3 pr-4"><DifficultyLabel value={r.difficulty} /></td>
-                <td className="hidden py-3 pr-4 text-soft md:table-cell">{r.tags.slice(0, 3).join(', ')}</td>
+                <td className="hidden py-3 pr-4 text-soft md:table-cell lg:hidden xl:table-cell">{r.tags.slice(0, 3).join(', ')}</td>
                 <td className="hidden py-3 pr-4 text-soft sm:table-cell lg:hidden xl:table-cell">{r.langs.map(langLabel).join(', ')}</td>
+                <td className={`hidden whitespace-pre py-3 pr-4 sm:table-cell ${r.solved ? 'text-soft' : 'font-medium text-ink'}`}>{attemptsText(r)}</td>
                 <td className="hidden whitespace-nowrap py-3 text-right text-soft sm:table-cell">{formatDate(r.lastDate)}</td>
               </tr>
             ))}

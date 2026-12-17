@@ -17,6 +17,6 @@ test('pages carry share cards that resolve to images', async ({ page, request })
 
 test('lists every page for crawlers', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  expect(sitemap.match(/<loc>/g)!.length).toBe(152);
+  expect(sitemap.match(/<loc>/g)!.length).toBe(153); // 150 solved, the unsolved sample, and the two main pages
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: ');
 });

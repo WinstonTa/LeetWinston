@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import Markdown from 'react-markdown';
+import { AttemptList } from '@/components/AttemptList';
 import { CodeBlock } from '@/components/CodeBlock';
 import { DifficultyLabel } from '@/components/Difficulty';
 import { LedgerNav } from '@/components/LedgerNav';
 import { testsText } from '@/lib/attempts';
-import { formatDate, percentileText, solveSummary } from '@/lib/format';
+import { formatDate, percentileText, plural, solveSummary } from '@/lib/format';
 import { getProblem, getSite, getSlugs, type Attempt, type TimelineEntry } from '@/lib/index-data';
 import { langLabel } from '@/lib/langs';
 import { staticParams } from '@/lib/static-params';
@@ -60,6 +61,12 @@ async function ProblemBody({ params }: { params: PageProps<'/problems/[slug]'>['
         </p>
         {notes?.takeaway && <p className="mt-8 text-2xl leading-snug">{notes.takeaway}</p>}
       </header>
+
+      {solved && timeline.length > 0 && (
+        <p className="mt-4">
+          <a href="#timeline">See every attempt, including {plural(timeline.filter((e) => !e.accepted).length, 'missed one')}</a>
+        </p>
+      )}
 
       {!solved && <p className="mt-8 text-lg">Not accepted yet. Every attempt so far is below.</p>}
 
@@ -197,18 +204,21 @@ function Timeline({ entries }: { entries: TimelineEntry[] }) {
     <section aria-labelledby="timeline" className="mt-16">
       <h2 id="timeline" className="mb-2 text-2xl font-semibold">Every attempt</h2>
       <p className="mb-6 max-w-[62ch] text-soft">Oldest first. The numbering starts again after each accepted solve.</p>
-      <ol className="ml-2 space-y-8 border-l-[3px] border-pen">
-        {entries.map((e) => (
-          <li key={e.submissionId} className="relative min-w-0 pl-6">
-            <span aria-hidden className={`absolute -left-[9px] top-1.5 size-[15px] rounded-full border-4 bg-paper ${e.accepted ? 'border-pen' : 'border-signal'}`} />
+      <AttemptList
+        items={entries.map((e) => ({
+          id: e.submissionId,
+          accepted: e.accepted,
+          content: (
+            <>
             <h3 className="font-semibold">Attempt {e.number}: {e.status}</h3>
             <p className="text-soft">
               {[`${formatDate(e.date)} in ${langLabel(e.lang)}`, testsText(e), e.runtime, e.memory].filter(Boolean).join(', ')}
             </p>
             <Kept notes={e.notes} html={e.html} codeLabel="Code from this attempt" />
-          </li>
-        ))}
-      </ol>
+            </>
+          ),
+        }))}
+      />
     </section>
   );
 }

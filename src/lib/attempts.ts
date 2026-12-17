@@ -24,8 +24,8 @@ export interface NumberedAttempt {
 export function numberedAttempts(index: LeetcodeIndex, slug: string): NumberedAttempt[] {
   const misses = (index.failedAttempts ?? [])
     .filter((a) => a.slug === slug)
-    .map(({ at, submissionId, date, lang, status, testsPassed, testsTotal, path }) => ({
-      at, submissionId, date, lang, status, testsPassed, testsTotal, path, accepted: false,
+    .map(({ at, submissionId, date, lang, status, testsPassed, testsTotal, path, notes }) => ({
+      at, submissionId, date, lang, status, testsPassed, testsTotal, path, notes, accepted: false,
     }));
   const accepts = index.activity
     .filter((a) => a.slug === slug)
@@ -71,6 +71,19 @@ export function unsolvedProblems(index: LeetcodeIndex): UnsolvedProblem[] {
     .map(([attemptCount, { slug, frontendId, title, difficulty, tags, date, status, testsPassed, testsTotal }]) => ({
       slug, frontendId, title, difficulty, tags, attemptCount, lastDate: date, lastStatus: status, testsPassed, testsTotal,
     }));
+}
+
+/**
+ * How many submissions it took to get a problem accepted the first time. Undefined when nothing
+ * says: no count was recorded with that solve and no earlier miss was saved.
+ */
+export function attemptsToSolve(index: LeetcodeIndex, slug: string): number | undefined {
+  const first = numberedAttempts(index, slug).find((a) => a.accepted);
+  if (!first) return undefined;
+  // The extension's own count also covers misses it did not save.
+  const recorded = index.activity.find((a) => a.submissionId === first.submissionId)?.attempts;
+  if (recorded === undefined && first.number === 1) return undefined;
+  return Math.max(recorded ?? 0, first.number);
 }
 
 /** "50 of 66 tests passed", or empty when LeetCode did not report them. */
