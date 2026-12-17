@@ -24,7 +24,7 @@ for (const file of ['schema-validator.generated.js', 'schema-validator.generated
 }
 cpSync(path.join(source, 'schema', 'leetcode-index.schema.json'), path.join(outDir, 'leetcode-index.schema.json'));
 // Only the index fixtures: the recorded LeetCode payloads are the extension's concern.
-for (const name of ['minimal.index.json', 'large.index.json', 'invalid']) {
+for (const name of ['minimal.index.json', 'large.index.json', 'missed-attempts.index.json', 'invalid']) {
   cpSync(path.join(source, 'fixtures', name), path.join(repoRoot, 'fixtures', name), { recursive: true });
 }
 console.log(`Contract vendored from ${source}`);
