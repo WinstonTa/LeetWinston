@@ -25,6 +25,7 @@ LeetWinston is a portfolio site for technical recruiters. Every accepted LeetCod
 
 - **Read the reasoning beside the code**, with pattern, time and space complexity, and a takeaway.
 - **Follow repeat solves**: each problem page lists every accepted attempt.
+- **See the misses too**: how many attempts each problem took, what is still unsolved, and a timeline you can filter to successful or missed attempts.
 - **See progress at a glance**: recent solves, an activity heatmap, streaks and topics practiced.
 - **Filter the list** by difficulty, topic, pattern, language or day, or search it with Ctrl+K (⌘K).
 - **Share any view.** Filters live in the address, such as [Easy problems](https://leetwinston.vercel.app/solutions?difficulty=Easy).
@@ -46,6 +47,10 @@ LeetWinston is a portfolio site for technical recruiters. Every accepted LeetCod
 ## The extension behind it
 
 [LeetResume](https://github.com/WinstonTa/LeetResume) is the Chrome extension that captures each accepted solution and commits it with your notes to a repository you own. It is public and MIT licensed, so you can use it for your own solutions. It is not on the Chrome Web Store yet: [build it from source](https://github.com/WinstonTa/LeetResume#install).
+
+### Missed attempts
+
+LeetResume has an optional **Save missed attempts** switch that also records the submissions LeetCode did not accept, with their code, verdict and any notes. LeetWinston uses it to show Winston's technical evolution: not only the solutions that passed, but the attempts that led to them. Misses never count toward solve totals or streaks.
 
 ## Run it locally
 
