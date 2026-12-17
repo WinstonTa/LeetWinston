@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { LeetcodeIndex } from '../src/contract/types';
 import { validateIndex } from '../src/contract/validate';
+import { numberedAttempts, testsText, unsolvedProblems } from '../src/lib/attempts';
 import { attemptsFor, buildFacets, buildRows, latestSolve, recentSolves } from '../src/lib/rows';
 import { buildHeatmap, computeStreaks, summarize } from '../src/lib/stats';
 
@@ -32,5 +33,29 @@ describe('an index with missed attempts', () => {
     const unsolved = failedAttempts.map((a) => a.slug).filter((slug) => !Object.hasOwn(index.problems, slug));
     expect(unsolved.length).toBeGreaterThan(0);
     for (const slug of unsolved) expect(buildRows(index).map((r) => r.slug)).not.toContain(slug);
+  });
+});
+
+describe('the attempt timeline', () => {
+  it('orders misses and accepts by time and numbers them from 1', () => {
+    expect(numberedAttempts(index, 'two-sum').map((a) => [a.number, a.status])).toEqual([[1, 'Wrong Answer'], [2, 'Accepted']]);
+  });
+
+  it('starts numbering again after an accept', () => {
+    const retried: LeetcodeIndex = {
+      ...index,
+      failedAttempts: [...failedAttempts, { ...failedAttempts[0]!, submissionId: '1300000003', at: 1781000700 }],
+    };
+    expect(numberedAttempts(retried, 'two-sum').map((a) => a.number)).toEqual([1, 2, 1]);
+  });
+
+  it('lists only never-accepted problems as unsolved', () => {
+    expect(unsolvedProblems(index)).toMatchObject([{ slug: 'trapping-rain-water', attemptCount: 1, lastStatus: 'Time Limit Exceeded' }]);
+    expect(unsolvedProblems(solvedOnly)).toEqual([]);
+  });
+
+  it('says nothing about tests LeetCode did not report', () => {
+    expect(testsText({})).toBe('');
+    expect(testsText({ testsPassed: 0, testsTotal: 3 })).toBe('0 of 3 tests passed');
   });
 });

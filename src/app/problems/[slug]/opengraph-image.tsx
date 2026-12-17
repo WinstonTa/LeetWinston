@@ -3,7 +3,7 @@ import { getProblem, getSlugs } from '@/lib/index-data';
 import { OG_SIZE, ogCard } from '@/lib/og';
 import { staticParams } from '@/lib/static-params';
 
-export const alt = 'A solved LeetCode problem and its takeaway';
+export const alt = 'A LeetCode problem and its takeaway';
 export const size = OG_SIZE;
 export const contentType = 'image/png';
 

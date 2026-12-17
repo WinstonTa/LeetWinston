@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import type { Notes, Problem } from '@/contract/types';
 import { localDate } from '@/contract/dates';
+import { numberedAttempts, unsolvedProblems, type NumberedAttempt } from './attempts';
 import { highlight } from './highlight';
 import { configFromEnv, loadIndex, loadSolutionSource, resolveRef } from './load-index';
 import { attemptsFor, buildFacets, buildRows, latestSolve, recentSolves } from './rows';
@@ -42,13 +43,15 @@ export async function getSite() {
     facets: buildFacets(rows),
     recent: recentSolves(rows, index),
     latest: latestSolve(index),
+    unsolved: unsolvedProblems(index),
   };
 }
 
 export async function getSlugs(): Promise<string[]> {
   'use cache';
   cacheLife('hours');
-  return Object.keys((await getSnapshot()).index.problems);
+  const { index } = await getSnapshot();
+  return [...Object.keys(index.problems), ...unsolvedProblems(index).map((p) => p.slug)];
 }
 
 export interface SolutionView {
@@ -78,6 +81,11 @@ export interface Attempt {
   html?: string | null;
 }
 
+export interface TimelineEntry extends NumberedAttempt {
+  /** As on Attempt: null if the code could not be read, absent if none was kept. */
+  html?: string | null;
+}
+
 /** One problem with its notes, how each solve went, and highlighted source. Null if the slug is unknown. */
 export async function getProblem(slug: string) {
   'use cache';
@@ -87,10 +95,17 @@ export async function getProblem(slug: string) {
   const config = { ...env, branch: ref ?? env.branch };
   // The slug comes from the URL, so "constructor" and friends must not reach the prototype.
   const problem: Problem | undefined = Object.hasOwn(index.problems, slug) ? index.problems[slug] : undefined;
-  if (!problem) return null;
+  const unsolved = problem ? undefined : unsolvedProblems(index).find((p) => p.slug === slug);
+  const heading = problem ?? unsolved;
+  if (!heading) return null;
+
+  const codeOf = async (path: string, lang: string) => {
+    const source = await loadSolutionSource(config, path);
+    return source === null ? null : highlight(source, lang);
+  };
 
   const solutions: SolutionView[] = await Promise.all(
-    Object.entries(problem.solutions)
+    Object.entries(problem?.solutions ?? {})
       .sort(([a], [b]) => a.localeCompare(b))
       .map(async ([lang, s]) => {
         const source = await loadSolutionSource(config, s.path);
@@ -107,7 +122,14 @@ export async function getProblem(slug: string) {
       }),
   );
 
-  const solves = attemptsFor(index, slug);
+  // With saved misses, one numbered timeline tells the whole story in place of the list of solves.
+  const attempts = numberedAttempts(index, slug);
+  const hasMisses = attempts.some((a) => !a.accepted);
+  const timeline: TimelineEntry[] = hasMisses
+    ? await Promise.all(attempts.map(async (a) => (a.path ? { ...a, html: await codeOf(a.path, a.lang) } : a)))
+    : [];
+
+  const solves = hasMisses ? attemptsFor(index, slug).slice(0, 1) : attemptsFor(index, slug);
   const history: Attempt[] = await Promise.all(
     solves.map(async ({ submissionId, date, lang, attempts, failedStatuses = [], elapsedSec, runtime, memory, notes, path }) => {
       // A problem solved once shows its code and notes above; there is nothing to fetch twice.
@@ -117,5 +139,13 @@ export async function getProblem(slug: string) {
     }),
   );
 
-  return { slug, problem, solutions, history };
+  const { frontendId, title, difficulty, tags } = heading;
+  return {
+    slug,
+    solved: Boolean(problem),
+    problem: { frontendId, title, difficulty, tags, notes: problem?.notes },
+    solutions,
+    history,
+    timeline,
+  };
 }

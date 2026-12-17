@@ -4,6 +4,7 @@ import { DifficultyBar } from '@/components/Difficulty';
 import { Heatmap } from '@/components/Heatmap';
 import { ProblemExplorer } from '@/components/ProblemExplorer';
 import { RecentSolves } from '@/components/RecentSolves';
+import { StillWorkingOn } from '@/components/StillWorkingOn';
 import { Topics } from '@/components/Topics';
 import { plural } from '@/lib/format';
 import { getSite } from '@/lib/index-data';
@@ -21,6 +22,7 @@ export default async function Solutions() {
       <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-10">
         <h1 className="max-w-[34ch] text-3xl font-semibold leading-tight tracking-tight">{SITE.tagline}</h1>
         <p className="mt-8 text-lg">No problems here yet. The first solve will show up on this page.</p>
+        <div className="mt-12"><StillWorkingOn problems={site.unsolved} /></div>
       </main>
     );
   }
@@ -58,6 +60,7 @@ export default async function Solutions() {
 
       <div className="min-w-0 space-y-12">
         <RecentSolves solves={site.recent} />
+        <StillWorkingOn problems={site.unsolved} />
         <section aria-labelledby="activity-heading">
           <h2 id="activity-heading" className="mb-4 text-2xl font-semibold">Activity</h2>
           <div className="rounded-md border border-rule bg-panel p-4">

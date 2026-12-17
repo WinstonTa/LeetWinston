@@ -55,7 +55,9 @@ export interface LoadDeps {
 
 export const defaultDeps: LoadDeps = {
   fetch: (input, init) => fetch(input, init),
-  readFixture: () => readFile(path.join(process.cwd(), 'fixtures', 'large.index.json'), 'utf8'),
+  // LEETWINSTON_FIXTURE swaps in other sample data; the browser tests use it to include missed attempts.
+  readFixture: () =>
+    readFile(/*turbopackIgnore: true*/ process.env.LEETWINSTON_FIXTURE || path.join(process.cwd(), 'fixtures', 'large.index.json'), 'utf8'),
 };
 
 const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
