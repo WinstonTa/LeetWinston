@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-16T13:55:07.136Z",
+  "updatedAt": "2026-12-17T09:21:23.700Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -202,6 +202,26 @@
         "timeComplexity": "O(n)",
         "updatedAt": "2026-12-16T13:55:07.136Z"
       }
+    }
+  ],
+  "failedAttempts": [
+    {
+      "slug": "two-sum",
+      "frontendId": "1",
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table"
+      ],
+      "date": "2026-12-17",
+      "at": 1797499280,
+      "lang": "python3",
+      "submissionId": "2219030015",
+      "status": "Runtime Error",
+      "testsPassed": 0,
+      "testsTotal": 66,
+      "path": "problems/0001-two-sum/attempts/2219030015.py"
     }
   ]
 }
