@@ -12,4 +12,13 @@
 | #1 | 2026-12-15 | **Accepted** |  | python3 |  |
 | #1 | 2026-12-15 | **Accepted** |  | python3 |  |
 | #1 | 2026-12-17 | Runtime Error | 0 / 66 | python3 | [code](attempts/2219030015.py) |
+| #2 | 2026-12-17 | Runtime Error | 0 / 66 | python3 | [code](attempts/2219033557.py) |
+
+### Attempt #2, 2026-12-17: Runtime Error
+
+Pattern: Math, Time: O(1), Space: O(1)
+
+Testing missed Leetcode attempts feature
+
+**Takeaway:** Notes panel for missed Leetcode attempts work!
 <!-- LEETRESUME:END -->

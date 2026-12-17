@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-17T09:21:23.700Z",
+  "updatedAt": "2026-12-17T09:26:26.623Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -222,6 +222,32 @@
       "testsPassed": 0,
       "testsTotal": 66,
       "path": "problems/0001-two-sum/attempts/2219030015.py"
+    },
+    {
+      "slug": "two-sum",
+      "frontendId": "1",
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table"
+      ],
+      "date": "2026-12-17",
+      "at": 1797499550,
+      "lang": "python3",
+      "submissionId": "2219033557",
+      "status": "Runtime Error",
+      "testsPassed": 0,
+      "testsTotal": 66,
+      "path": "problems/0001-two-sum/attempts/2219033557.py",
+      "notes": {
+        "pattern": "Math",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Notes panel for missed Leetcode attempts work!",
+        "thoughtProcess": "Testing missed Leetcode attempts feature",
+        "timeComplexity": "O(1)",
+        "updatedAt": "2026-12-17T09:26:26.623Z"
+      }
     }
   ]
 }
