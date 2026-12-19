@@ -13,6 +13,7 @@
 | #1 | 2026-12-15 | **Accepted** |  | python3 |  |
 | #1 | 2026-12-17 | Runtime Error | 0 / 66 | python3 | [code](attempts/2219030015.py) |
 | #2 | 2026-12-17 | Runtime Error | 0 / 66 | python3 | [code](attempts/2219033557.py) |
+| #3 | 2026-12-18 | Runtime Error | 0 / 66 | python3 | [code](attempts/2220278283.py) |
 
 ### Attempt #2, 2026-12-17: Runtime Error
 
