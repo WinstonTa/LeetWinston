@@ -18,6 +18,7 @@
 | #5 | 2026-12-20 | Runtime Error | 0 / 66 | python3 | [code](attempts/2221633626.py) |
 | #6 | 2026-12-21 | Runtime Error | 0 / 66 | python3 | [code](attempts/2222301125.py) |
 | #7 | 2026-12-23 | Runtime Error | 0 / 66 | python3 | [code](attempts/2223789320.py) |
+| #8 | 2026-12-24 | Runtime Error | 0 / 66 | python3 | [code](attempts/2224415388.py) |
 
 ### Attempt #2, 2026-12-17: Runtime Error
 
@@ -42,4 +43,8 @@ Two Sum test
 ### Attempt #7, 2026-12-23: Runtime Error
 
 More LeetResume debugging
+
+### Attempt #8, 2026-12-24: Runtime Error
+
+LeetResume debugging
 <!-- LEETRESUME:END -->
