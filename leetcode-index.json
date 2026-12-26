@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-26T10:56:19.984Z",
+  "updatedAt": "2026-12-26T11:04:30.121Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -628,6 +628,30 @@
         "pattern": "Two pointers",
         "thoughtProcess": "As m and n decrement to 0, then the while loops will execute infinitely, logic was not accounted for from the last attempt.",
         "updatedAt": "2026-12-26T10:56:19.984Z"
+      }
+    },
+    {
+      "slug": "merge-sorted-array",
+      "frontendId": "88",
+      "title": "Merge Sorted Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "date": "2026-12-26",
+      "at": 1798282914,
+      "lang": "javascript",
+      "submissionId": "2225124541",
+      "status": "Wrong Answer",
+      "testsPassed": 3,
+      "testsTotal": 63,
+      "path": "problems/0088-merge-sorted-array/attempts/2225124541.js",
+      "notes": {
+        "pattern": "Two pointers",
+        "thoughtProcess": "Not popping out the right numbers and their right quantities. Not 100% sure why but I'll have to trace the specific test case it failed.\n\nINPUT.\nnums1 = [1,2,3,0,0,0]\nm = 3\nnums2 = [2,5,6]\nn = 3\n\nOUTPUT.\n[0, 1, 2, 3]\n\nEXPECTED OUTPUT.\n[1, 2, 2, 3, 5, 6]",
+        "updatedAt": "2026-12-26T11:04:30.121Z"
       }
     }
   ]

@@ -49,7 +49,7 @@ LeetWinston is a portfolio site for technical recruiters. Every accepted LeetCod
 
 | # | Problem | Difficulty | Attempts | Last result | Last tried |
 | ---: | --- | --- | ---: | --- | --- |
-| 88 | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) | Easy | [3](problems/0088-merge-sorted-array) | Time Limit Exceeded | 2026-12-26 |
+| 88 | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) | Easy | [4](problems/0088-merge-sorted-array) | Wrong Answer | 2026-12-26 |
 <!-- LEETRESUME:END -->
 
 ## The extension behind it
