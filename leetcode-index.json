@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-26T03:15:47.918Z",
+  "updatedAt": "2026-12-26T03:55:13.519Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -96,6 +96,37 @@
         "thoughtProcess": "Demo solution for 2. Add two numbers",
         "timeComplexity": "O(n)",
         "updatedAt": "2026-12-16T13:55:07.136Z"
+      }
+    },
+    "divide-two-integers": {
+      "frontendId": "29",
+      "questionId": "29",
+      "title": "Divide Two Integers",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Bit Manipulation"
+      ],
+      "featured": false,
+      "solutions": {
+        "javascript": {
+          "path": "problems/0029-divide-two-integers/solution.js",
+          "submittedAt": 1798257149,
+          "submissionId": "2224888557",
+          "runtime": "3 ms",
+          "memory": "60.7 MB",
+          "runtimePercentile": 25.4238,
+          "memoryPercentile": 44.9158,
+          "percentilesAt": 1798257151
+        }
+      },
+      "notes": {
+        "pattern": "Math",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Beware the edge cases that are possible in math and division, especially for problems that ask for repeated subtraction such as this one.",
+        "thoughtProcess": "Fixes from the comments worked wonderfully. Will try to be less naive in future problems when it comes to accounting for different ways math can be screwed up through JavaScript.",
+        "timeComplexity": "O(log^2(n)) or O(log(n/d) * log(n))",
+        "updatedAt": "2026-12-26T03:55:13.519Z"
       }
     }
   },
@@ -201,6 +232,30 @@
         "thoughtProcess": "Demo solution for 2. Add two numbers",
         "timeComplexity": "O(n)",
         "updatedAt": "2026-12-16T13:55:07.136Z"
+      }
+    },
+    {
+      "slug": "divide-two-integers",
+      "date": "2026-12-25",
+      "at": 1798257149,
+      "lang": "javascript",
+      "submissionId": "2224888557",
+      "attempts": 3,
+      "failedStatuses": [
+        "Runtime Error",
+        "Time Limit Exceeded"
+      ],
+      "elapsedSec": 3405,
+      "path": "problems/0029-divide-two-integers/attempts/2224888557.js",
+      "runtime": "3 ms",
+      "memory": "60.7 MB",
+      "notes": {
+        "pattern": "Math",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Beware the edge cases that are possible in math and division, especially for problems that ask for repeated subtraction such as this one.",
+        "thoughtProcess": "Fixes from the comments worked wonderfully. Will try to be less naive in future problems when it comes to accounting for different ways math can be screwed up through JavaScript.",
+        "timeComplexity": "O(log^2(n)) or O(log(n/d) * log(n))",
+        "updatedAt": "2026-12-26T03:55:13.519Z"
       }
     }
   ],
