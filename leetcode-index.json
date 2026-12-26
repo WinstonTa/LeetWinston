@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-26T08:37:15.318Z",
+  "updatedAt": "2026-12-26T10:52:08.495Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -556,6 +556,30 @@
         "takeaway": "It seems this probably deals with linked lists and recursion based on the topics for the problem. I'll try to approach it with this in mind in subsequent attempts",
         "thoughtProcess": "Initial naive attempt at merging 2 sorted lists. Honestly not very sure what happened, the runtime error says not valid value for expected return type ListNode.",
         "updatedAt": "2026-12-26T06:35:52.821Z"
+      }
+    },
+    {
+      "slug": "merge-sorted-array",
+      "frontendId": "88",
+      "title": "Merge Sorted Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "date": "2026-12-26",
+      "at": 1798282255,
+      "lang": "javascript",
+      "submissionId": "2225118937",
+      "status": "Time Limit Exceeded",
+      "testsPassed": 0,
+      "testsTotal": 63,
+      "path": "problems/0088-merge-sorted-array/attempts/2225118937.js",
+      "notes": {
+        "pattern": "Two pointers",
+        "thoughtProcess": "Realized I forgot to decrement m and n, resulting in infinitely long while loops",
+        "updatedAt": "2026-12-26T10:52:08.495Z"
       }
     }
   ]

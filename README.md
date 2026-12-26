@@ -44,6 +44,12 @@ LeetWinston is a portfolio site for technical recruiters. Every accepted LeetCod
 | 2 | [Add Two Numbers](https://leetcode.com/problems/add-two-numbers/) | Medium | Linked List, Math, Recursion | [python3](problems/0002-add-two-numbers/solution.py) | 1 | 2026-12-16 | 0 |
 | 13 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/) | Easy | Hash Table, Math, String | [python3](problems/0013-roman-to-integer/solution.py) | 3 | 2026-12-16 | 0 |
 | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | Array, Hash Table | [python3](problems/0001-two-sum/solution.py) | 4 | 2026-12-15 | [8](problems/0001-two-sum) |
+
+### Still working on
+
+| # | Problem | Difficulty | Attempts | Last result | Last tried |
+| ---: | --- | --- | ---: | --- | --- |
+| 88 | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) | Easy | [1](problems/0088-merge-sorted-array) | Time Limit Exceeded | 2026-12-26 |
 <!-- LEETRESUME:END -->
 
 ## The extension behind it
