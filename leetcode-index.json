@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-26T06:35:52.821Z",
+  "updatedAt": "2026-12-26T08:37:15.318Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -127,6 +127,37 @@
         "thoughtProcess": "Fixes from the comments worked wonderfully. Will try to be less naive in future problems when it comes to accounting for different ways math can be screwed up through JavaScript.",
         "timeComplexity": "O(log^2(n)) or O(log(n/d) * log(n))",
         "updatedAt": "2026-12-26T03:55:13.519Z"
+      }
+    },
+    "merge-two-sorted-lists": {
+      "frontendId": "21",
+      "questionId": "21",
+      "title": "Merge Two Sorted Lists",
+      "difficulty": "Easy",
+      "tags": [
+        "Linked List",
+        "Recursion"
+      ],
+      "featured": false,
+      "solutions": {
+        "javascript": {
+          "path": "problems/0021-merge-two-sorted-lists/solution.js",
+          "submittedAt": 1798273793,
+          "submissionId": "2225042504",
+          "runtime": "0 ms",
+          "memory": "56.1 MB",
+          "runtimePercentile": 100,
+          "memoryPercentile": 81.7023,
+          "percentilesAt": 1798273795
+        }
+      },
+      "notes": {
+        "pattern": "Linked list",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Having a good conception of ListNode helps with this type of problem greatly, especially if this is the first time you've touched DSA in JavaScript like I am.",
+        "thoughtProcess": "Iterative solution for Merge Two Sorted Lists (Leetcode #21).\n\nSo the idea behind this is we create a dummy head node and a current pointer starting at it. We use the dummy node to avoid special case code for initializing the output head.\n\n1. When both list1 and list2 are non-null, compare list1.val and list2.val\n2. We then attach whichever node has the smaller or equal value to current.next, and advance that list's pointer\n3. Advance current to current.next\n4. After the loop ends, one of the lists will be null. Attach the remaining non-null list to current.next\n5. Return dummy.next\n\nNotes on complexity analysis: For time and space complexity, n and m represent the lengths of list1 and list2 respectively.\n\nTime Complexity: O(n+m) since each node across both lists are visited and linked once.\n\nSpace Complexity: O(1) auxiliary space since only a few pointers and a singular dummy node.",
+        "timeComplexity": "O(n + m)",
+        "updatedAt": "2026-12-26T08:37:15.318Z"
       }
     }
   },
@@ -256,6 +287,29 @@
         "thoughtProcess": "Fixes from the comments worked wonderfully. Will try to be less naive in future problems when it comes to accounting for different ways math can be screwed up through JavaScript.",
         "timeComplexity": "O(log^2(n)) or O(log(n/d) * log(n))",
         "updatedAt": "2026-12-26T03:55:13.519Z"
+      }
+    },
+    {
+      "slug": "merge-two-sorted-lists",
+      "date": "2026-12-26",
+      "at": 1798273793,
+      "lang": "javascript",
+      "submissionId": "2225042504",
+      "attempts": 2,
+      "failedStatuses": [
+        "Runtime Error"
+      ],
+      "elapsedSec": 7193,
+      "path": "problems/0021-merge-two-sorted-lists/attempts/2225042504.js",
+      "runtime": "0 ms",
+      "memory": "56.1 MB",
+      "notes": {
+        "pattern": "Linked list",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Having a good conception of ListNode helps with this type of problem greatly, especially if this is the first time you've touched DSA in JavaScript like I am.",
+        "thoughtProcess": "Iterative solution for Merge Two Sorted Lists (Leetcode #21).\n\nSo the idea behind this is we create a dummy head node and a current pointer starting at it. We use the dummy node to avoid special case code for initializing the output head.\n\n1. When both list1 and list2 are non-null, compare list1.val and list2.val\n2. We then attach whichever node has the smaller or equal value to current.next, and advance that list's pointer\n3. Advance current to current.next\n4. After the loop ends, one of the lists will be null. Attach the remaining non-null list to current.next\n5. Return dummy.next\n\nNotes on complexity analysis: For time and space complexity, n and m represent the lengths of list1 and list2 respectively.\n\nTime Complexity: O(n+m) since each node across both lists are visited and linked once.\n\nSpace Complexity: O(1) auxiliary space since only a few pointers and a singular dummy node.",
+        "timeComplexity": "O(n + m)",
+        "updatedAt": "2026-12-26T08:37:15.318Z"
       }
     }
   ],
