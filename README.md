@@ -47,7 +47,7 @@ LeetWinston is a portfolio site for technical recruiters. Every accepted LeetCod
 
 | # | Problem | Difficulty | Attempts | Last result | Last tried |
 | ---: | --- | --- | ---: | --- | --- |
-| 29 | [Divide Two Integers](https://leetcode.com/problems/divide-two-integers/) | Medium | [1](problems/0029-divide-two-integers) | Runtime Error | 2026-12-25 |
+| 29 | [Divide Two Integers](https://leetcode.com/problems/divide-two-integers/) | Medium | [2](problems/0029-divide-two-integers) | Time Limit Exceeded | 2026-12-25 |
 <!-- LEETRESUME:END -->
 
 ## The extension behind it

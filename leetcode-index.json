@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-26T03:10:36.873Z",
+  "updatedAt": "2026-12-26T03:15:47.918Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -399,6 +399,30 @@
         "takeaway": "Beware what types of variables you put into JavaScript code",
         "thoughtProcess": "Forgot that you can not mutate constant variables in JavaScript, will change the remaining_dividend into a \"let\" variable for next run",
         "updatedAt": "2026-12-26T03:10:36.873Z"
+      }
+    },
+    {
+      "slug": "divide-two-integers",
+      "frontendId": "29",
+      "title": "Divide Two Integers",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Bit Manipulation"
+      ],
+      "date": "2026-12-25",
+      "at": 1798254835,
+      "lang": "javascript",
+      "submissionId": "2224875751",
+      "status": "Time Limit Exceeded",
+      "testsPassed": 1,
+      "testsTotal": 994,
+      "path": "problems/0029-divide-two-integers/attempts/2224875751.js",
+      "notes": {
+        "pattern": "Math",
+        "takeaway": "Be careful of using while loops in general.",
+        "thoughtProcess": "Not 100% sure to be honest. I think the while loop is messing with the problem to give me a \"Time Limit Exceeded\" problem. I'll have to see why the while loop does not close out successfully here.",
+        "updatedAt": "2026-12-26T03:15:47.918Z"
       }
     }
   ]
