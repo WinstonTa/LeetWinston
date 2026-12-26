@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-25T07:32:09.383Z",
+  "updatedAt": "2026-12-26T03:10:36.873Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -375,6 +375,30 @@
       "notes": {
         "thoughtProcess": "LeetResume debugging",
         "updatedAt": "2026-12-25T07:32:09.383Z"
+      }
+    },
+    {
+      "slug": "divide-two-integers",
+      "frontendId": "29",
+      "title": "Divide Two Integers",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Bit Manipulation"
+      ],
+      "date": "2026-12-25",
+      "at": 1798254533,
+      "lang": "javascript",
+      "submissionId": "2224874248",
+      "status": "Runtime Error",
+      "testsPassed": 0,
+      "testsTotal": 994,
+      "path": "problems/0029-divide-two-integers/attempts/2224874248.js",
+      "notes": {
+        "pattern": "Math",
+        "takeaway": "Beware what types of variables you put into JavaScript code",
+        "thoughtProcess": "Forgot that you can not mutate constant variables in JavaScript, will change the remaining_dividend into a \"let\" variable for next run",
+        "updatedAt": "2026-12-26T03:10:36.873Z"
       }
     }
   ]
