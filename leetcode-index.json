@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-26T10:54:21.000Z",
+  "updatedAt": "2026-12-26T10:56:19.984Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -604,6 +604,30 @@
         "pattern": "Two pointers",
         "thoughtProcess": "Naive implementation, m and n represent how many elements to keep in their respective arrays, not how many to pop(). Need to change the while loops to account for this oversight.",
         "updatedAt": "2026-12-26T10:54:21.000Z"
+      }
+    },
+    {
+      "slug": "merge-sorted-array",
+      "frontendId": "88",
+      "title": "Merge Sorted Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "date": "2026-12-26",
+      "at": 1798282489,
+      "lang": "javascript",
+      "submissionId": "2225120854",
+      "status": "Time Limit Exceeded",
+      "testsPassed": 0,
+      "testsTotal": 63,
+      "path": "problems/0088-merge-sorted-array/attempts/2225120854.js",
+      "notes": {
+        "pattern": "Two pointers",
+        "thoughtProcess": "As m and n decrement to 0, then the while loops will execute infinitely, logic was not accounted for from the last attempt.",
+        "updatedAt": "2026-12-26T10:56:19.984Z"
       }
     }
   ]
