@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-26T11:04:30.121Z",
+  "updatedAt": "2026-12-26T11:44:25.484Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -159,6 +159,38 @@
         "timeComplexity": "O(n + m)",
         "updatedAt": "2026-12-26T08:37:15.318Z"
       }
+    },
+    "merge-sorted-array": {
+      "frontendId": "88",
+      "questionId": "88",
+      "title": "Merge Sorted Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "featured": false,
+      "solutions": {
+        "javascript": {
+          "path": "problems/0088-merge-sorted-array/solution.js",
+          "submittedAt": 1798285253,
+          "submissionId": "2225143724",
+          "runtime": "38 ms",
+          "memory": "69.3 MB",
+          "runtimePercentile": 4.5025,
+          "memoryPercentile": 5.1549,
+          "percentilesAt": 1798285254
+        }
+      },
+      "notes": {
+        "pattern": "Two pointers",
+        "spaceComplexity": "O(m+n)",
+        "takeaway": "Using console.log() statements to verify and trace your variable values during loop cycles is extremely helpful for debugging purposes.",
+        "thoughtProcess": "Had to do a lot of console.log() statements to root out the problem. Need to review shallow vs deep copy of arrays in JavaScript. What really solved the problem was learning when to pop the arrays at the appropriate time, to not mess with the while loops.",
+        "timeComplexity": "O((m+n)log(m+n))",
+        "updatedAt": "2026-12-26T11:44:25.484Z"
+      }
     }
   },
   "activity": [
@@ -310,6 +342,32 @@
         "thoughtProcess": "Iterative solution for Merge Two Sorted Lists (Leetcode #21).\n\nSo the idea behind this is we create a dummy head node and a current pointer starting at it. We use the dummy node to avoid special case code for initializing the output head.\n\n1. When both list1 and list2 are non-null, compare list1.val and list2.val\n2. We then attach whichever node has the smaller or equal value to current.next, and advance that list's pointer\n3. Advance current to current.next\n4. After the loop ends, one of the lists will be null. Attach the remaining non-null list to current.next\n5. Return dummy.next\n\nNotes on complexity analysis: For time and space complexity, n and m represent the lengths of list1 and list2 respectively.\n\nTime Complexity: O(n+m) since each node across both lists are visited and linked once.\n\nSpace Complexity: O(1) auxiliary space since only a few pointers and a singular dummy node.",
         "timeComplexity": "O(n + m)",
         "updatedAt": "2026-12-26T08:37:15.318Z"
+      }
+    },
+    {
+      "slug": "merge-sorted-array",
+      "date": "2026-12-26",
+      "at": 1798285253,
+      "lang": "javascript",
+      "submissionId": "2225143724",
+      "attempts": 5,
+      "failedStatuses": [
+        "Time Limit Exceeded",
+        "Wrong Answer",
+        "Time Limit Exceeded",
+        "Wrong Answer"
+      ],
+      "elapsedSec": 10890,
+      "path": "problems/0088-merge-sorted-array/attempts/2225143724.js",
+      "runtime": "38 ms",
+      "memory": "69.3 MB",
+      "notes": {
+        "pattern": "Two pointers",
+        "spaceComplexity": "O(m+n)",
+        "takeaway": "Using console.log() statements to verify and trace your variable values during loop cycles is extremely helpful for debugging purposes.",
+        "thoughtProcess": "Had to do a lot of console.log() statements to root out the problem. Need to review shallow vs deep copy of arrays in JavaScript. What really solved the problem was learning when to pop the arrays at the appropriate time, to not mess with the while loops.",
+        "timeComplexity": "O((m+n)log(m+n))",
+        "updatedAt": "2026-12-26T11:44:25.484Z"
       }
     }
   ],

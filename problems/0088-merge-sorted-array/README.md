@@ -11,6 +11,7 @@
 | #2 | 2026-12-26 | Wrong Answer | 0 / 63 | javascript | [code](attempts/2225119641.js) |
 | #3 | 2026-12-26 | Time Limit Exceeded | 0 / 63 | javascript | [code](attempts/2225120854.js) |
 | #4 | 2026-12-26 | Wrong Answer | 3 / 63 | javascript | [code](attempts/2225124541.js) |
+| #5 | 2026-12-26 | **Accepted** |  | javascript | [code](attempts/2225143724.js) |
 
 ### Attempt #1, 2026-12-26: Time Limit Exceeded
 
@@ -47,4 +48,12 @@ OUTPUT.
 
 EXPECTED OUTPUT.
 [1, 2, 2, 3, 5, 6]
+
+### Attempt #5, 2026-12-26: Accepted
+
+Pattern: Two pointers, Time: O((m+n)log(m+n)), Space: O(m+n)
+
+Had to do a lot of console.log() statements to root out the problem. Need to review shallow vs deep copy of arrays in JavaScript. What really solved the problem was learning when to pop the arrays at the appropriate time, to not mess with the while loops.
+
+**Takeaway:** Using console.log() statements to verify and trace your variable values during loop cycles is extremely helpful for debugging purposes.
 <!-- LEETRESUME:END -->
