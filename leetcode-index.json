@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-26T03:55:13.519Z",
+  "updatedAt": "2026-12-26T06:35:52.821Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -478,6 +478,30 @@
         "takeaway": "Be careful of using while loops in general.",
         "thoughtProcess": "Not 100% sure to be honest. I think the while loop is messing with the problem to give me a \"Time Limit Exceeded\" problem. I'll have to see why the while loop does not close out successfully here.",
         "updatedAt": "2026-12-26T03:15:47.918Z"
+      }
+    },
+    {
+      "slug": "merge-two-sorted-lists",
+      "frontendId": "21",
+      "title": "Merge Two Sorted Lists",
+      "difficulty": "Easy",
+      "tags": [
+        "Linked List",
+        "Recursion"
+      ],
+      "date": "2026-12-25",
+      "at": 1798266838,
+      "lang": "javascript",
+      "submissionId": "2224975243",
+      "status": "Runtime Error",
+      "testsPassed": 0,
+      "testsTotal": 208,
+      "path": "problems/0021-merge-two-sorted-lists/attempts/2224975243.js",
+      "notes": {
+        "pattern": "Linked list",
+        "takeaway": "It seems this probably deals with linked lists and recursion based on the topics for the problem. I'll try to approach it with this in mind in subsequent attempts",
+        "thoughtProcess": "Initial naive attempt at merging 2 sorted lists. Honestly not very sure what happened, the runtime error says not valid value for expected return type ListNode.",
+        "updatedAt": "2026-12-26T06:35:52.821Z"
       }
     }
   ]
