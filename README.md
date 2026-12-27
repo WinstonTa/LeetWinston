@@ -113,4 +113,3 @@ tests/, e2e/          unit and browser tests
 ## Roadmap
 
 - Add more links to the site header, such as LinkedIn.
-- Link to LeetResume from the site's landing page.
