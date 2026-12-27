@@ -8,7 +8,12 @@ export const SITE = {
    * The extension the landing page describes. Set `url` to its Chrome Web Store page or its
    * published source once there is something to install; until then the page says so.
    */
-  extension: { name: 'LeetResume', url: '' },
+  extension: {
+    name: 'LeetResume',
+    url: 'https://github.com/WinstonTa/LeetResume#install',
+    /** How to get it today. Change this along with `url` once it is on the Chrome Web Store. */
+    note: 'It is not on the Chrome Web Store yet, so for now you build it from the source on GitHub.',
+  },
   /** Shown in the header, in this order. Add LinkedIn or the extension's store page here. */
   links: [{ label: 'GitHub', href: 'https://github.com/WinstonTa' }],
 };

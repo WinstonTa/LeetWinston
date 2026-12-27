@@ -14,7 +14,7 @@ const BUTTON = 'inline-block rounded-full bg-signal px-6 py-3 font-bold text-on-
 export default async function Home() {
   const { latest, recent, summary } = await getSite();
   const noted = recent.find((r) => r.takeaway);
-  const { name, url } = SITE.extension;
+  const { name, url, note } = SITE.extension;
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
@@ -44,7 +44,7 @@ export default async function Home() {
         <Commit title="The site redeploys" text="Each push rebuilds this portfolio, so the newest work appears without anyone touching the site.">
           <Message head="deploy: main">{plural(summary.solved, 'problem')} solved, {summary.withNotes} with the reasoning written out</Message>
         </Commit>
-        <Commit last title="Point it at your repository" text={url ? `${name} works with any repository of yours.` : `${name} is built for anyone’s repository. It is not published yet.`}>
+        <Commit last title="Point it at your repository" text={url ? `${name} works with any repository of yours. ${note}` : `${name} is built for anyone’s repository. It is not published yet.`}>
           <p className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link href="/solutions" className={BUTTON}>See the result</Link>
             {url && <a href={url}>Get {name}</a>}
