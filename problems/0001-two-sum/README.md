@@ -20,6 +20,7 @@
 | #7 | 2026-12-23 | Runtime Error | 0 / 66 | python3 | [code](attempts/2223789320.py) |
 | #8 | 2026-12-24 | Runtime Error | 0 / 66 | python3 | [code](attempts/2224415388.py) |
 | #9 | 2026-12-28 | Runtime Error | 0 / 66 | python3 | [code](attempts/2227096955.py) |
+| #10 | 2026-12-29 | Runtime Error | 0 / 66 | python3 | [code](attempts/2227981532.py) |
 
 ### Attempt #2, 2026-12-17: Runtime Error
 
@@ -52,4 +53,8 @@ LeetResume debugging
 ### Attempt #9, 2026-12-28: Runtime Error
 
 LeetResume API request test
+
+### Attempt #10, 2026-12-29: Runtime Error
+
+LeetResume debug
 <!-- LEETRESUME:END -->
