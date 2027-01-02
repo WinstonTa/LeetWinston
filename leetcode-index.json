@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2027-01-02T07:29:14.480Z",
+  "updatedAt": "2027-01-02T08:22:51.756Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -253,6 +253,37 @@
         "timeComplexity": "O(n)",
         "updatedAt": "2027-01-02T07:29:14.480Z"
       }
+    },
+    "path-crossing": {
+      "frontendId": "1496",
+      "questionId": "1619",
+      "title": "Path Crossing",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "String"
+      ],
+      "featured": false,
+      "solutions": {
+        "javascript": {
+          "path": "problems/1496-path-crossing/solution.js",
+          "submittedAt": 1798878003,
+          "submissionId": "2230073567",
+          "runtime": "1 ms",
+          "memory": "56.2 MB",
+          "runtimePercentile": 43.2432,
+          "memoryPercentile": 29.7298,
+          "percentilesAt": 1798878005
+        }
+      },
+      "notes": {
+        "pattern": "Hash map",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Tradeoff of using a set is benefit in time complexity O(n) instead of O(n^2). Suffers from space complexity because arrays use O(1) only because of indices, while this solution is O(n) because you're storing n different coordinates. I consider it worth it though for the substantially faster runtime, and the space complexity is tame in this case since path is relatively short.",
+        "thoughtProcess": "For this hash map type of question, we use a set to map all current coordinates onto this list of things so that checking it is a quick search of the keys, rather than 2 nested for loops with arrays that would make runtime go from O(n) in this case to O(n^2) which is really bad runtime. Also used template literals as the key to keep the search simple and not a headache to code and look at.",
+        "timeComplexity": "O(n)",
+        "updatedAt": "2027-01-02T08:22:51.756Z"
+      }
     }
   },
   "activity": [
@@ -472,6 +503,26 @@
         "thoughtProcess": "Prefix sum problem which lets you place in altitudes into an array, with each new altitude being pushed to the array based on the gain inside the gain array. Return the max of the altitudes array using a spread operator",
         "timeComplexity": "O(n)",
         "updatedAt": "2027-01-02T07:29:14.480Z"
+      }
+    },
+    {
+      "slug": "path-crossing",
+      "date": "2027-01-02",
+      "at": 1798878003,
+      "lang": "javascript",
+      "submissionId": "2230073567",
+      "attempts": 1,
+      "elapsedSec": 2700,
+      "path": "problems/1496-path-crossing/attempts/2230073567.js",
+      "runtime": "1 ms",
+      "memory": "56.2 MB",
+      "notes": {
+        "pattern": "Hash map",
+        "spaceComplexity": "O(n)",
+        "takeaway": "Tradeoff of using a set is benefit in time complexity O(n) instead of O(n^2). Suffers from space complexity because arrays use O(1) only because of indices, while this solution is O(n) because you're storing n different coordinates. I consider it worth it though for the substantially faster runtime, and the space complexity is tame in this case since path is relatively short.",
+        "thoughtProcess": "For this hash map type of question, we use a set to map all current coordinates onto this list of things so that checking it is a quick search of the keys, rather than 2 nested for loops with arrays that would make runtime go from O(n) in this case to O(n^2) which is really bad runtime. Also used template literals as the key to keep the search simple and not a headache to code and look at.",
+        "timeComplexity": "O(n)",
+        "updatedAt": "2027-01-02T08:22:51.756Z"
       }
     }
   ],
