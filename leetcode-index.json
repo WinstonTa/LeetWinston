@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2027-01-02T08:22:51.756Z",
+  "updatedAt": "2027-01-02T09:23:20.411Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -284,6 +284,39 @@
         "timeComplexity": "O(n)",
         "updatedAt": "2027-01-02T08:22:51.756Z"
       }
+    },
+    "least-number-of-unique-integers-after-k-removals": {
+      "frontendId": "1481",
+      "questionId": "1604",
+      "title": "Least Number of Unique Integers after K Removals",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Greedy",
+        "Sorting",
+        "Counting"
+      ],
+      "featured": false,
+      "solutions": {
+        "javascript": {
+          "path": "problems/1481-least-number-of-unique-integers-after-k-removals/solution.js",
+          "submittedAt": 1798881591,
+          "submissionId": "2230111114",
+          "runtime": "144 ms",
+          "memory": "102.6 MB",
+          "runtimePercentile": 56.6671,
+          "memoryPercentile": 36.6671,
+          "percentilesAt": 1798881593
+        }
+      },
+      "notes": {
+        "pattern": "Greedy",
+        "spaceComplexity": "O(n)",
+        "thoughtProcess": "Not the most fun problem I've ever done. You create unique values as a map and then count the frequency of all the values inside of it. Convert it to an array so you know the least frequent values to slice off of it, then do k removals on the values based on k_left. If k_left is big enough, cut off the entire map entry. And if not, then just modify the map entry in place to decrement it by k_left. Return map size when complete.",
+        "timeComplexity": "O(n+ulogu)",
+        "updatedAt": "2027-01-02T09:23:20.411Z"
+      }
     }
   },
   "activity": [
@@ -523,6 +556,25 @@
         "thoughtProcess": "For this hash map type of question, we use a set to map all current coordinates onto this list of things so that checking it is a quick search of the keys, rather than 2 nested for loops with arrays that would make runtime go from O(n) in this case to O(n^2) which is really bad runtime. Also used template literals as the key to keep the search simple and not a headache to code and look at.",
         "timeComplexity": "O(n)",
         "updatedAt": "2027-01-02T08:22:51.756Z"
+      }
+    },
+    {
+      "slug": "least-number-of-unique-integers-after-k-removals",
+      "date": "2027-01-02",
+      "at": 1798881591,
+      "lang": "javascript",
+      "submissionId": "2230111114",
+      "attempts": 1,
+      "elapsedSec": 3183,
+      "path": "problems/1481-least-number-of-unique-integers-after-k-removals/attempts/2230111114.js",
+      "runtime": "144 ms",
+      "memory": "102.6 MB",
+      "notes": {
+        "pattern": "Greedy",
+        "spaceComplexity": "O(n)",
+        "thoughtProcess": "Not the most fun problem I've ever done. You create unique values as a map and then count the frequency of all the values inside of it. Convert it to an array so you know the least frequent values to slice off of it, then do k removals on the values based on k_left. If k_left is big enough, cut off the entire map entry. And if not, then just modify the map entry in place to decrement it by k_left. Return map size when complete.",
+        "timeComplexity": "O(n+ulogu)",
+        "updatedAt": "2027-01-02T09:23:20.411Z"
       }
     }
   ],
