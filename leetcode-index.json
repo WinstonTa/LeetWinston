@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2027-01-02T06:47:50.650Z",
+  "updatedAt": "2027-01-02T07:10:23.889Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -191,6 +191,38 @@
         "timeComplexity": "O((m+n)log(m+n))",
         "updatedAt": "2026-12-26T11:44:25.484Z"
       }
+    },
+    "take-k-of-each-character-from-left-and-right": {
+      "frontendId": "2516",
+      "questionId": "2599",
+      "title": "Take K of Each Character From Left and Right",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Sliding Window"
+      ],
+      "featured": false,
+      "solutions": {
+        "javascript": {
+          "path": "problems/2516-take-k-of-each-character-from-left-and-right/solution.js",
+          "submittedAt": 1798873736,
+          "submissionId": "2230025201",
+          "runtime": "61 ms",
+          "memory": "69 MB",
+          "runtimePercentile": 23.077,
+          "memoryPercentile": 30.7693,
+          "percentilesAt": 1798873738
+        }
+      },
+      "notes": {
+        "pattern": "Sliding window",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Learning how to manage the middle part of the sliding window better is something to focus on.",
+        "thoughtProcess": "Code worked by strategically leaving out the parts outside of the sliding window that counts toward the characters that would add up to k. In the future I'll have to be better about managing the middle portion of the sliding window, growing it to fit appropriate constraints, and sliding it to fit the criteria of what I'm trying to do.",
+        "timeComplexity": "O(n)",
+        "updatedAt": "2027-01-02T07:10:23.889Z"
+      }
     }
   },
   "activity": [
@@ -368,6 +400,29 @@
         "thoughtProcess": "Had to do a lot of console.log() statements to root out the problem. Need to review shallow vs deep copy of arrays in JavaScript. What really solved the problem was learning when to pop the arrays at the appropriate time, to not mess with the while loops.",
         "timeComplexity": "O((m+n)log(m+n))",
         "updatedAt": "2026-12-26T11:44:25.484Z"
+      }
+    },
+    {
+      "slug": "take-k-of-each-character-from-left-and-right",
+      "date": "2027-01-01",
+      "at": 1798873736,
+      "lang": "javascript",
+      "submissionId": "2230025201",
+      "attempts": 2,
+      "failedStatuses": [
+        "Wrong Answer"
+      ],
+      "elapsedSec": 588067,
+      "path": "problems/2516-take-k-of-each-character-from-left-and-right/attempts/2230025201.js",
+      "runtime": "61 ms",
+      "memory": "69 MB",
+      "notes": {
+        "pattern": "Sliding window",
+        "spaceComplexity": "O(1)",
+        "takeaway": "Learning how to manage the middle part of the sliding window better is something to focus on.",
+        "thoughtProcess": "Code worked by strategically leaving out the parts outside of the sliding window that counts toward the characters that would add up to k. In the future I'll have to be better about managing the middle portion of the sliding window, growing it to fit appropriate constraints, and sliding it to fit the criteria of what I'm trying to do.",
+        "timeComplexity": "O(n)",
+        "updatedAt": "2027-01-02T07:10:23.889Z"
       }
     }
   ],
