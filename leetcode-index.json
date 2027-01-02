@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2027-01-02T07:10:23.889Z",
+  "updatedAt": "2027-01-02T07:29:14.480Z",
   "problems": {
     "two-sum": {
       "frontendId": "1",
@@ -223,6 +223,36 @@
         "timeComplexity": "O(n)",
         "updatedAt": "2027-01-02T07:10:23.889Z"
       }
+    },
+    "find-the-highest-altitude": {
+      "frontendId": "1732",
+      "questionId": "1833",
+      "title": "Find the Highest Altitude",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Prefix Sum"
+      ],
+      "featured": false,
+      "solutions": {
+        "javascript": {
+          "path": "problems/1732-find-the-highest-altitude/solution.js",
+          "submittedAt": 1798874778,
+          "submissionId": "2230037968",
+          "runtime": "0 ms",
+          "memory": "56.1 MB",
+          "runtimePercentile": 100,
+          "memoryPercentile": 24.3053,
+          "percentilesAt": 1798874780
+        }
+      },
+      "notes": {
+        "pattern": "Prefix sum",
+        "spaceComplexity": "O(n)",
+        "thoughtProcess": "Prefix sum problem which lets you place in altitudes into an array, with each new altitude being pushed to the array based on the gain inside the gain array. Return the max of the altitudes array using a spread operator",
+        "timeComplexity": "O(n)",
+        "updatedAt": "2027-01-02T07:29:14.480Z"
+      }
     }
   },
   "activity": [
@@ -423,6 +453,25 @@
         "thoughtProcess": "Code worked by strategically leaving out the parts outside of the sliding window that counts toward the characters that would add up to k. In the future I'll have to be better about managing the middle portion of the sliding window, growing it to fit appropriate constraints, and sliding it to fit the criteria of what I'm trying to do.",
         "timeComplexity": "O(n)",
         "updatedAt": "2027-01-02T07:10:23.889Z"
+      }
+    },
+    {
+      "slug": "find-the-highest-altitude",
+      "date": "2027-01-01",
+      "at": 1798874778,
+      "lang": "javascript",
+      "submissionId": "2230037968",
+      "attempts": 1,
+      "elapsedSec": 849,
+      "path": "problems/1732-find-the-highest-altitude/attempts/2230037968.js",
+      "runtime": "0 ms",
+      "memory": "56.1 MB",
+      "notes": {
+        "pattern": "Prefix sum",
+        "spaceComplexity": "O(n)",
+        "thoughtProcess": "Prefix sum problem which lets you place in altitudes into an array, with each new altitude being pushed to the array based on the gain inside the gain array. Return the max of the altitudes array using a spread operator",
+        "timeComplexity": "O(n)",
+        "updatedAt": "2027-01-02T07:29:14.480Z"
       }
     }
   ],
